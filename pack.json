@@ -1,8 +1,8 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-03T01:30:00Z",
+  "evaluated_utc": "2026-12-03T07:26:09Z",
   "source": "OKX",
-  "live_price": 59375.3,
+  "live_price": 56192.5,
   "last_closed_1d": {
     "ts_utc": "2026-12-02T00:00:00Z",
     "date": "2026-12-02",
@@ -122,9 +122,9 @@
     "dxy": {
       "status": "OK",
       "date": "2026-12-03",
-      "value": 104.924,
-      "chg_5d_pct": 1.07,
-      "chg_20d_pct": 3.0,
+      "value": 105.007,
+      "chg_5d_pct": 1.29,
+      "chg_20d_pct": 3.44,
       "direction": "RISING"
     },
     "dfii10": {

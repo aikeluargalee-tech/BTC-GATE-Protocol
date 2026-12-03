@@ -1,6 +1,6 @@
 # GATE Protocol v1.2 — Daily Status Pack
-- **Evaluated (UTC):** `2026-12-03T01:30:00Z`
-- **Source:** `OKX` | **Live Price:** `$59,375.3`
+- **Evaluated (UTC):** `2026-12-03T07:26:09Z`
+- **Source:** `OKX` | **Live Price:** `$56,192.5`
 - **Latest Closed 1D:** `2026-12-02` Close `$58,934.2` | **ATR14:** `$2,763.7`
 
 ## Verdict: **WAIT**
