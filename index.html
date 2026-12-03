@@ -1,71 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GATE Protocol v1.2 — BTC/USDT Spot Decision Filter</title>
-  <style>
-    :root {
-      --bg: #0b0f14;
-      --card: #121923;
-      --border: #233042;
-      --text: #e6edf3;
-      --muted: #8b9bb4;
-      --green: #2ea043;
-      --yellow: #d29922;
-      --cyan: #39c5cf;
-      --red: #f85149;
-    }
-    body {
-      margin: 0; padding: 24px; background: var(--bg); color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      line-height: 1.5;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .badge { padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 14px; }
-    .WAIT { background: var(--yellow); color: #000; }
-    .WATCH { background: var(--cyan); color: #000; }
-    .EXECUTABLE_WITH_RULES { background: var(--green); color: #000; }
-    .PROTECTIVE_TRIM { background: var(--red); color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
-    .card h3 { margin: 0 0 8px 0; font-size: 13px; color: var(--cyan); text-transform: uppercase; }
-    .val { font-size: 20px; font-weight: 700; }
-    .sub { font-size: 12px; color: var(--muted); }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); }
-    a { color: var(--cyan); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE PROTOCOL · BTC/USDT Spot Filter</title>
+<style>
+  :root{--bg:#0b0d10;--card:#14171c;--line:#222830;--fg:#e9e6e1;--dim:#8a8f98;--ok:#4ec38a;--warn:#d4a64a;--bad:#d9534f;--accent:#6ca8d6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  h1{font-size:19px;letter-spacing:.18em;margin:0;font-weight:700}
+  .stamp{color:var(--dim);font-size:12.5px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);font-weight:600}
+  .badge.pack{color:var(--accent);border-color:#264056;background:#111922}
+  .badge.complete{color:var(--ok);border-color:#1e4a37}
+  .badge.partial{color:var(--warn);border-color:#4a3a1e}
+  .badge.verdict-WAIT{color:var(--warn);border-color:#4a3a1e;background:#1c170d}
+  .badge.verdict-WATCH{color:var(--accent);border-color:#264056;background:#111922}
+  .badge.verdict-EXECUTABLE_WITH_RULES{color:var(--ok);border-color:#1e4a37;background:#10221a}
+  .badge.verdict-PROTECTIVE_TRIM{color:var(--bad);border-color:#5a2422;background:#241111}
+  .strip{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--dim)}
+  .chip b{color:var(--fg);font-weight:600}
+  .chip.ok{border-color:#1e4a37}
+  .chip.warn{border-color:#4a3a1e;color:var(--warn)}
+  .chip.bad{border-color:#5a2422;color:var(--bad)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+  .check{font-size:12px;color:var(--dim);margin:0 0 12px;min-height:16px}
+  .check b{color:var(--fg);font-weight:600}
+  .check.changed b{color:var(--ok)}
+  pre.flash{animation:fl .7s ease-out}
+  @keyframes fl{from{box-shadow:0 0 0 2px #24303b inset}to{box-shadow:none}}
+  button{font:inherit;font-size:14px;padding:9px 16px;border-radius:10px;cursor:pointer;
+         border:1px solid var(--line);color:var(--fg);background:var(--card)}
+  button.primary{background:#183028;border-color:#2d5e4a}
+  button.secondary{background:#24303b;border-color:#3a4c5c}
+  button:active{transform:translateY(1px)}
+  button[disabled]{opacity:.55;cursor:default}
+  .note{font-size:12px;color:var(--dim);margin:0 0 14px}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;
+      overflow-x:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+  .card h2{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .err{color:var(--bad)}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="header">
-    <div>
-      <h1 style="margin:0;font-size:20px;">GATE PROTOCOL v1.2 — BTC/USDT SPOT FILTER</h1>
-      <div class="sub" id="meta">Loading pack.json...</div>
-    </div>
-    <div id="verdict-badge" class="badge WAIT">LOADING</div>
-  </div>
+  <header>
+    <h1>GATE PROTOCOL</h1>
+    <span class="badge pack">v1.2 · BTC/USDT SPOT</span>
+    <span class="stamp" id="asof">loading…</span>
+    <span class="badge" id="health"></span>
+    <span class="badge" id="verdict"></span>
+  </header>
 
-  <div class="card" style="margin-bottom:16px;">
-    <h3>Verdict Reason</h3>
-    <div id="reason" style="font-size:14px;">-</div>
-  </div>
+  <div class="strip" id="strip"></div>
 
-  <div class="grid">
-    <div class="card"><h3>Layer G — Gatekeeper</h3><div class="val" id="g-val">-</div><div class="sub" id="g-sub">-</div></div>
-    <div class="card"><h3>Layer A — Anchors (1D)</h3><div class="val" id="a-val">-</div><div class="sub" id="a-sub">-</div></div>
-    <div class="card"><h3>Layer T — Trend (1D)</h3><div class="val" id="t-val">-</div><div class="sub" id="t-sub">-</div></div>
-    <div class="card"><h3>Layer E — Economy</h3><div class="val" id="e-val">-</div><div class="sub" id="e-sub">-</div></div>
+  <div class="actions">
+    <button class="primary" id="copy-pack">Copy Pack</button>
+    <button class="secondary" id="copy-full">Copy Pack + Spec</button>
+    <button id="refresh">Refresh</button>
   </div>
+  <div class="check" id="status-line"></div>
+  <p class="note">
+    Read-only <b>G → A → T → E</b> decision filter · closed 1D UTC bars only ·
+    <a href="./pack.md">pack.md</a> · <a href="./journal.csv">journal.csv</a> · <a href="./SPEC_v1.2.md">SPEC_v1.2.md</a>
+  </p>
+
+  <pre id="pack-view">Loading pack.md…</pre>
 
   <div class="card">
-    <h3>Daily Journal (<a href="./journal.csv">journal.csv</a> · <a href="./pack.md">pack.md</a>)</h3>
-    <div style="overflow-x:auto;">
+    <h2>Recent Daily Journal (<a href="./journal.csv">CSV</a> · <a href="./journal.md">MD</a>)</h2>
+    <div style="overflow-x:auto">
       <table>
-        <thead><tr><th>Date</th><th>Closed 1D</th><th>Anchors (Res/Sup/Inv)</th><th>G/T/E</th><th>Verdict</th><th>Plan / Alerts</th></tr></thead>
+        <thead>
+          <tr><th>Date</th><th>Closed 1D</th><th>Anchors (Res / Sup / Inv)</th><th>G / T / E</th><th>Verdict</th><th>Plan / Alerts</th></tr>
+        </thead>
         <tbody id="j-body"></tbody>
       </table>
     </div>
@@ -73,38 +90,101 @@
 </div>
 
 <script>
-async function load() {
-  const pack = await (await fetch('./pack.json?_=' + Date.now())).json();
-  document.getElementById('meta').textContent = `Evaluated: ${pack.evaluated_utc} | Source: ${pack.source} | Live: $${pack.live_price.toLocaleString()} | Closed 1D (${pack.last_closed_1d.date}): $${pack.last_closed_1d.close.toLocaleString()}`;
-  const badge = document.getElementById('verdict-badge');
-  badge.textContent = pack.verdict;
-  badge.className = 'badge ' + pack.verdict;
-  document.getElementById('reason').textContent = pack.reason;
+let packMd = "";
+let specMd = "";
+let lastStamp = null;
 
-  document.getElementById('g-val').textContent = pack.layer_g.status;
-  document.getElementById('g-sub').textContent = pack.layer_g.reason;
-
-  const a = pack.anchors;
-  document.getElementById('a-val').textContent = pack.layer_a.band_status;
-  document.getElementById('a-sub').textContent = `Res $${a.resistance?.price?.toLocaleString() ?? '-'} / Sup $${a.support?.price?.toLocaleString() ?? '-'} / Inv $${a.invalidation?.price?.toLocaleString() ?? '-'}`;
-
-  document.getElementById('t-val').textContent = pack.layer_t.state;
-  document.getElementById('t-sub').textContent = `EMA21 $${pack.layer_t.ema21.toLocaleString()} (${pack.layer_t.pct_vs_ema21}%) | SMA200 $${pack.layer_t.sma200.toLocaleString()} (${pack.layer_t.pct_vs_sma200}%)`;
-
-  document.getElementById('e-val').textContent = pack.layer_e.state;
-  document.getElementById('e-sub').textContent = `Gaps: ${pack.layer_e.data_gaps.join(', ') || 'None'}`;
-
-  const csvText = await (await fetch('./journal.csv?_=' + Date.now())).text();
-  const rows = csvText.trim().split('\n').slice(1, 15);
-  const tbody = document.getElementById('j-body');
-  rows.forEach(line => {
-    const cols = line.split(',');
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${cols[0]}</td><td>$${Number(cols[2]).toLocaleString()}</td><td>$${Number(cols[4]).toLocaleString()} / $${Number(cols[5]).toLocaleString()} / $${Number(cols[6]).toLocaleString()}</td><td>${cols[8]}/${cols[9]}/${cols[10]}</td><td><b>${cols[11]}</b></td><td>${cols[13]}</td>`;
-    tbody.appendChild(tr);
-  });
+function setStatus(msg, changed = false) {
+  const el = document.getElementById("status-line");
+  el.className = "check" + (changed ? " changed" : "");
+  el.innerHTML = msg;
 }
-load().catch(e => { document.getElementById('reason').textContent = 'Failed to load pack.json: ' + e; });
+
+async function copyText(text, label) {
+  if (!text) return;
+  await navigator.clipboard.writeText(text);
+  setStatus(`Copied <b>${label}</b> (${text.length.toLocaleString()} chars) to clipboard.`, true);
+}
+
+async function loadAll(manual = false) {
+  const btn = document.getElementById("refresh");
+  btn.disabled = true;
+  try {
+    const q = "?_=" + Date.now();
+    const [packRes, mdRes, csvRes] = await Promise.all([
+      fetch("./pack.json" + q),
+      fetch("./pack.md" + q),
+      fetch("./journal.csv" + q),
+    ]);
+    const pack = await packRes.json();
+    packMd = await mdRes.text();
+    const csvText = await csvRes.text();
+
+    document.getElementById("asof").textContent = `${pack.evaluated_utc} (${pack.source})`;
+
+    const gaps = pack.layer_e?.data_gaps || [];
+    const health = document.getElementById("health");
+    health.textContent = gaps.length ? `PARTIAL (${gaps.join(", ")})` : "COMPLETE";
+    health.className = "badge " + (gaps.length ? "partial" : "complete");
+
+    const vBadge = document.getElementById("verdict");
+    vBadge.textContent = pack.verdict;
+    vBadge.className = "badge verdict-" + pack.verdict;
+
+    const a = pack.anchors || {};
+    const chips = [
+      { k: "Live", v: `$${pack.live_price.toLocaleString()}`, cls: "" },
+      { k: "Closed 1D", v: `$${pack.last_closed_1d.close.toLocaleString()} (${pack.last_closed_1d.date})`, cls: "" },
+      { k: "G", v: pack.layer_g.status, cls: pack.layer_g.status === "CLEAR" ? "ok" : "warn" },
+      { k: "A", v: pack.layer_a.band_status, cls: pack.layer_a.band_status === "MID_RANGE" ? "" : "warn" },
+      { k: "T", v: `${pack.layer_t.state} (${pack.layer_t.pct_vs_ema21}%)`, cls: "" },
+      { k: "E", v: pack.layer_e.state, cls: pack.layer_e.state === "ALL_HOSTILE" ? "warn" : "" },
+      { k: "Res / Sup / Inv", v: `$${a.resistance?.price?.toLocaleString() ?? "-"} / $${a.support?.price?.toLocaleString() ?? "-"} / $${a.invalidation?.price?.toLocaleString() ?? "-"}`, cls: "" },
+    ];
+    document.getElementById("strip").innerHTML = chips
+      .map(c => `<span class="chip ${c.cls}">${c.k}: <b>${c.v}</b></span>`)
+      .join("");
+
+    const pre = document.getElementById("pack-view");
+    pre.textContent = packMd;
+    if (manual || (lastStamp && lastStamp !== pack.evaluated_utc)) {
+      pre.classList.remove("flash");
+      void pre.offsetWidth;
+      pre.classList.add("flash");
+    }
+    lastStamp = pack.evaluated_utc;
+
+    const rows = csvText.trim().split("\n").slice(1, 15);
+    document.getElementById("j-body").innerHTML = rows.map(line => {
+      const c = line.split(",");
+      return `<tr>
+        <td>${c[0]}</td>
+        <td>$${Number(c[2]).toLocaleString()}</td>
+        <td>$${Number(c[4]).toLocaleString()} / $${Number(c[5]).toLocaleString()} / $${Number(c[6]).toLocaleString()}</td>
+        <td>${c[8]}/${c[9]}/${c[10]}</td>
+        <td><b>${c[11]}</b></td>
+        <td>${c[13]}</td>
+      </tr>`;
+    }).join("");
+
+    setStatus(`<b>${pack.verdict}</b> — ${pack.reason}`, manual);
+  } catch (err) {
+    setStatus(`<span class="err">Failed to load pack: ${err}</span>`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("copy-pack").addEventListener("click", () => copyText(packMd, "pack.md"));
+document.getElementById("copy-full").addEventListener("click", async () => {
+  if (!specMd) {
+    specMd = await (await fetch("./SPEC_v1.2.md?_=" + Date.now())).text();
+  }
+  copyText(specMd + "\n\n---\n\n" + packMd, "SPEC_v1.2.md + pack.md");
+});
+document.getElementById("refresh").addEventListener("click", () => loadAll(true));
+
+loadAll(false);
 </script>
 </body>
 </html>
