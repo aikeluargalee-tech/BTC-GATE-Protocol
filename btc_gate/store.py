@@ -203,4 +203,9 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
         for k, v in result["plan"].items():
             md.append(f"- **{k}:** {v}")
         md.append("")
-    (root / "pack.md").write_text("\n".join(md), encoding="utf-8")
+    pack_text = "\n".join(md)
+    (root / "pack.md").write_text(pack_text, encoding="utf-8")
+    spec_path = root / "SPEC_v1.2.md"
+    if spec_path.exists():
+        spec_text = spec_path.read_text(encoding="utf-8").rstrip()
+        (root / "pack-full.md").write_text(f"{spec_text}\n\n---\n\n{pack_text}", encoding="utf-8")
