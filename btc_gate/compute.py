@@ -77,7 +77,7 @@ def select_anchors(
         p for p in lows
         if p["price"] < ref_price and (invalidation is None or p["price"] > invalidation["price"])
     ]
-    support = below_lows[-1] if below_lows else invalidation
+    support = below_lows[-1] if below_lows else None
 
     return {
         "resistance": resistance,

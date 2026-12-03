@@ -104,6 +104,29 @@ function setStatus(msg, changed = false) {
   el.innerHTML = msg;
 }
 
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "", inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+      else { inQuotes = !inQuotes; }
+    } else if (ch === ',' && !inQuotes) {
+      out.push(cur); cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function fmtAnchor(val) {
+  const n = Number(val);
+  return val !== "" && !Number.isNaN(n) ? `$${n.toLocaleString()}` : "-";
+}
+
 async function copyText(text, label) {
   if (!text) return;
   await navigator.clipboard.writeText(text);
@@ -160,14 +183,14 @@ async function loadAll(manual = false) {
 
     const rows = csvText.trim().split("\n").slice(1, 15);
     document.getElementById("j-body").innerHTML = rows.map(line => {
-      const c = line.split(",");
+      const c = parseCsvLine(line);
       return `<tr>
         <td>${c[0]}</td>
-        <td>$${Number(c[2]).toLocaleString()}</td>
-        <td>$${Number(c[4]).toLocaleString()} / $${Number(c[5]).toLocaleString()} / $${Number(c[6]).toLocaleString()}</td>
+        <td>${fmtAnchor(c[2])}</td>
+        <td>${fmtAnchor(c[4])} / ${fmtAnchor(c[5])} / ${fmtAnchor(c[6])}</td>
         <td>${c[8]}/${c[9]}/${c[10]}</td>
         <td><b>${c[11]}</b></td>
-        <td>${c[13]}</td>
+        <td>${c[13] || ""}</td>
       </tr>`;
     }).join("");
 

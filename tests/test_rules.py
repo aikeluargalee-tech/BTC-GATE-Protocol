@@ -126,6 +126,32 @@ class GateInvariantTests(unittest.TestCase):
         self.assertIn("etf_20d_netflows", res["layer_e"]["data_gaps"])
         self.assertNotEqual(res["layer_e"]["state"], "ALL_FRIENDLY")
 
+    def test_live_below_invalidation_not_labeled_mid_range(self) -> None:
+        bars_1d = _make_closed_1d()
+        snap = {
+            "btc_1d": {"source": "TEST", "fetched_utc": "2026-11-07T01:00:00Z", "live_price": 51866.8, "closed_bars": bars_1d},
+            "btc_4h": {"closed_bars": _make_closed_4h()},
+            "dxy": {"status": "DATA_GAP"},
+            "dfii10": {"status": "DATA_GAP"},
+            "etf_flows": {"status": "DATA_GAP"},
+        }
+        res = evaluate_gate(snap, self.cal_clear, self.cfg)
+        self.assertEqual(res["verdict"], "WATCH")
+        self.assertTrue(res["layer_a"]["band_status"].startswith("BELOW_INVALIDATION_LIVE"))
+
+    def test_live_above_resistance_not_labeled_mid_range(self) -> None:
+        bars_1d = _make_closed_1d()
+        snap = {
+            "btc_1d": {"source": "TEST", "fetched_utc": "2026-11-07T01:00:00Z", "live_price": 65000.0, "closed_bars": bars_1d},
+            "btc_4h": {"closed_bars": _make_closed_4h()},
+            "dxy": {"status": "DATA_GAP"},
+            "dfii10": {"status": "DATA_GAP"},
+            "etf_flows": {"status": "DATA_GAP"},
+        }
+        res = evaluate_gate(snap, self.cal_clear, self.cfg)
+        self.assertEqual(res["verdict"], "WATCH")
+        self.assertTrue(res["layer_a"]["band_status"].startswith("ABOVE_RESISTANCE_LIVE"))
+
 
 if __name__ == "__main__":
     unittest.main()

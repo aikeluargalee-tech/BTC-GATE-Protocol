@@ -217,7 +217,7 @@ def evaluate_gate(snapshot: dict[str, Any], calendar: dict[str, Any], cfg: dict[
 
     # Strict Layer G block for new entries
     if layer_g["status"] != "CLEAR":
-        band_status = _describe_band(live_price, res_lvl, sup_lvl, tol_pct)
+        band_status = _describe_band(live_price, res_lvl, sup_lvl, inv_lvl, tol_pct)
         return _bundle(
             snapshot, last_1d, live_price, atr14_val, anchors, layer_g, band_status, layer_t, layer_e,
             verdict="WAIT",
@@ -228,11 +228,38 @@ def evaluate_gate(snapshot: dict[str, Any], calendar: dict[str, Any], cfg: dict[
         )
 
     # Layer A: Band interaction
-    band_status = _describe_band(live_price, res_lvl, sup_lvl, tol_pct)
+    band_status = _describe_band(live_price, res_lvl, sup_lvl, inv_lvl, tol_pct)
     near_res = res_lvl is not None and abs(live_price - res_lvl) / res_lvl <= tol_pct
     near_sup = sup_lvl is not None and abs(live_price - sup_lvl) / sup_lvl <= tol_pct
 
     if not near_res and not near_sup:
+        if inv_lvl is not None and live_price < inv_lvl:
+            return _bundle(
+                snapshot, last_1d, live_price, atr14_val, anchors, layer_g, band_status, layer_t, layer_e,
+                verdict="WATCH",
+                reason=f"Live price ${live_price:,.1f} below invalidation ${inv_lvl:,.1f}; awaiting 1D UTC close for Protective Trim",
+                plan=None,
+                round_trip_cost_pct=round_trip_cost_pct,
+                min_target_pct=min_target_pct,
+            )
+        if sup_lvl is not None and live_price < sup_lvl:
+            return _bundle(
+                snapshot, last_1d, live_price, atr14_val, anchors, layer_g, band_status, layer_t, layer_e,
+                verdict="WATCH",
+                reason=f"Live price ${live_price:,.1f} below support ${sup_lvl:,.1f}; awaiting closed 4H reclaim or 1D close",
+                plan=None,
+                round_trip_cost_pct=round_trip_cost_pct,
+                min_target_pct=min_target_pct,
+            )
+        if res_lvl is not None and live_price > res_lvl:
+            return _bundle(
+                snapshot, last_1d, live_price, atr14_val, anchors, layer_g, band_status, layer_t, layer_e,
+                verdict="WATCH",
+                reason=f"Live price ${live_price:,.1f} above resistance ${res_lvl:,.1f}; awaiting closed-bar confirmation",
+                plan=None,
+                round_trip_cost_pct=round_trip_cost_pct,
+                min_target_pct=min_target_pct,
+            )
         return _bundle(
             snapshot, last_1d, live_price, atr14_val, anchors, layer_g, band_status, layer_t, layer_e,
             verdict="WAIT",
@@ -353,11 +380,23 @@ def evaluate_gate(snapshot: dict[str, Any], calendar: dict[str, Any], cfg: dict[
     )
 
 
-def _describe_band(live_price: float, res_lvl: float | None, sup_lvl: float | None, tol_pct: float) -> str:
+def _describe_band(
+    live_price: float,
+    res_lvl: float | None,
+    sup_lvl: float | None,
+    inv_lvl: float | None,
+    tol_pct: float,
+) -> str:
     if res_lvl and abs(live_price - res_lvl) / res_lvl <= tol_pct:
         return f"TOUCHING_RESISTANCE (${res_lvl:,.1f})"
     if sup_lvl and abs(live_price - sup_lvl) / sup_lvl <= tol_pct:
         return f"TOUCHING_SUPPORT (${sup_lvl:,.1f})"
+    if inv_lvl and live_price < inv_lvl:
+        return f"BELOW_INVALIDATION_LIVE (${inv_lvl:,.1f})"
+    if sup_lvl and live_price < sup_lvl:
+        return f"BELOW_SUPPORT_LIVE (${sup_lvl:,.1f})"
+    if res_lvl and live_price > res_lvl:
+        return f"ABOVE_RESISTANCE_LIVE (${res_lvl:,.1f})"
     return "MID_RANGE"
 
 

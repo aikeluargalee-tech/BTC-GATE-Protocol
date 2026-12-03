@@ -29,10 +29,11 @@ def cmd_check(args: argparse.Namespace) -> int:
         print(json.dumps(result, indent=2))
     else:
         a = result["anchors"]
+        fmt = lambda x: f"${x['price']:,.1f}" if x else "N/A"
         print(f"GATE Protocol v{result['protocol_version']} | {result['evaluated_utc']} | {result['source']}")
         print(f"Live: ${result['live_price']:,.1f} | Closed 1D ({result['last_closed_1d']['date']}): ${result['last_closed_1d']['close']:,.1f}")
         print(f"G: {result['layer_g']['status']} ({result['layer_g']['tier']}) - {result['layer_g']['reason']}")
-        print(f"A: {result['layer_a']['band_status']} | Res: ${a['resistance']['price']:,.1f} | Sup: ${a['support']['price']:,.1f} | Inv: ${a['invalidation']['price']:,.1f}")
+        print(f"A: {result['layer_a']['band_status']} | Res: {fmt(a['resistance'])} | Sup: {fmt(a['support'])} | Inv: {fmt(a['invalidation'])}")
         print(f"T: {result['layer_t']['state']} ({result['layer_t']['note']})")
         print(f"E: {result['layer_e']['state']} | Gaps: {', '.join(result['layer_e']['data_gaps']) or 'None'}")
         print(f"VERDICT: {result['verdict']} — {result['reason']}")

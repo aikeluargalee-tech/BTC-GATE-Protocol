@@ -178,44 +178,46 @@ def fetch_dxy() -> dict[str, Any]:
 def fetch_dfii10() -> dict[str, Any]:
     """Fetch US 10Y real yield (FRED DFII10) via API key or CSV; returns DATA_GAP on failure."""
     api_key = os.environ.get("FRED_API_KEY", "").strip()
+    api_err = None
     if api_key:
-        try:
-            url = (
-                "https://api.stlouisfed.org/fred/series/observations"
-                f"?series_id=DFII10&api_key={api_key}&file_type=json&sort_order=desc&limit=35"
-            )
-            data = _fetch_json(url, timeout=12)
-            obs = [
-                (o["date"], float(o["value"]))
-                for o in reversed(data.get("observations", []))
-                if o.get("value") not in (None, ".")
-            ]
-            if len(obs) >= 6:
-                latest_date, latest_val = obs[-1]
-                chg_5d = round(latest_val - obs[-6][1], 3)
-                chg_20d = round(latest_val - obs[-21][1], 3) if len(obs) >= 21 else None
-                direction = "RISING" if chg_5d > 0.02 else ("FALLING" if chg_5d < -0.02 else "FLAT")
-                return {
-                    "status": "OK",
-                    "source": "FRED API",
-                    "date": latest_date,
-                    "value": latest_val,
-                    "chg_5d_pp": chg_5d,
-                    "chg_20d_pp": chg_20d,
-                    "direction": direction,
-                }
-        except Exception:
-            pass
+        url = (
+            "https://api.stlouisfed.org/fred/series/observations"
+            f"?series_id=DFII10&api_key={api_key}&file_type=json&sort_order=desc&limit=45"
+        )
+        for attempt in range(2):
+            try:
+                data = _fetch_json(url, timeout=18)
+                obs = [
+                    (o["date"], float(o["value"]))
+                    for o in reversed(data.get("observations", []))
+                    if o.get("value") not in (None, ".")
+                ]
+                if len(obs) >= 6:
+                    latest_date, latest_val = obs[-1]
+                    chg_5d = round(latest_val - obs[-6][1], 3)
+                    chg_20d = round(latest_val - obs[-21][1], 3) if len(obs) >= 21 else None
+                    direction = "RISING" if chg_5d > 0.02 else ("FALLING" if chg_5d < -0.02 else "FLAT")
+                    return {
+                        "status": "OK",
+                        "source": "FRED API",
+                        "date": latest_date,
+                        "value": latest_val,
+                        "chg_5d_pp": chg_5d,
+                        "chg_20d_pp": chg_20d,
+                        "direction": direction,
+                    }
+            except Exception as exc:
+                api_err = str(exc)
 
     try:
-        csv_text = _fetch_text("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10", timeout=10)
+        csv_text = _fetch_text("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10", timeout=15)
         lines = [
             ln.strip()
             for ln in csv_text.splitlines()
             if ln.strip() and not ln.startswith("DATE") and not ln.startswith("observation_date")
         ]
         obs = []
-        for ln in lines[-35:]:
+        for ln in lines[-45:]:
             parts = ln.split(",")
             if len(parts) == 2 and parts[1] != ".":
                 obs.append((parts[0], float(parts[1])))
@@ -235,7 +237,8 @@ def fetch_dfii10() -> dict[str, Any]:
             "direction": direction,
         }
     except Exception as exc:
-        return {"status": "DATA_GAP", "error": str(exc)}
+        err = f"API: {api_err} | CSV: {exc}" if api_err else str(exc)
+        return {"status": "DATA_GAP", "error": err}
 
 
 def fetch_etf_flows(etf_override_path: str | None = None) -> dict[str, Any]:

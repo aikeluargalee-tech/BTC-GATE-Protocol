@@ -111,7 +111,7 @@
     "size_multiplier": 0.5
   },
   "layer_a": {
-    "band_status": "MID_RANGE"
+    "band_status": "BELOW_INVALIDATION_LIVE ($55,134.0)"
   },
   "layer_t": {
     "state": "BEAR",
