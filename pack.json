@@ -111,7 +111,10 @@
     "size_multiplier": 0.5
   },
   "layer_a": {
-    "band_status": "BELOW_INVALIDATION_LIVE ($55,134.0)"
+    "band_status": "INTRADAY_INVALIDATION_BREACH \u2014 DAILY_CONFIRMATION_PENDING ($55,134.0)",
+    "protective_trim_triggered": false,
+    "touch_tolerance_pct": 0.5,
+    "atr_quarter": 690.92
   },
   "layer_t": {
     "state": "BEAR",

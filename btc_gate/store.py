@@ -177,20 +177,24 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
     sup_s = f"${a['support']['price']:,.1f} ({a['support']['date']}, OBSERVED)" if a["support"] else "N/A"
     inv_s = f"${a['invalidation']['price']:,.1f} ({a['invalidation']['date']}, OBSERVED)" if a["invalidation"] else "N/A"
     gaps = ", ".join(result["layer_e"]["data_gaps"]) or "None"
+    pt_state = "TRIGGERED" if result["layer_a"].get("protective_trim_triggered") else "NOT_TRIGGERED"
+    tol_pct = result["layer_a"].get("touch_tolerance_pct", 0.50)
+    atr_q = result["layer_a"].get("atr_quarter", 0.0)
+    sh_str = " -> ".join(f"${p['price']:,.0f}" for p in a.get("swing_highs", [])[-4:]) or "N/A"
 
     md = [
         "# GATE Protocol v1.2 — Daily Status Pack",
         f"- **Evaluated (UTC):** `{result['evaluated_utc']}`",
-        f"- **Source:** `{result['source']}` | **Live Price:** `${result['live_price']:,.1f}`",
-        f"- **Latest Closed 1D:** `{result['last_closed_1d']['date']}` Close `${result['last_closed_1d']['close']:,.1f}` | **ATR14:** `${result['atr14']:,.1f}`",
+        f"- **Instrument:** `{result['source']} BTC-USDT SPOT` | **Live Price:** `${result['live_price']:,.1f}`",
+        f"- **Latest Closed 1D:** `{result['last_closed_1d']['date']}` Close `${result['last_closed_1d']['close']:,.1f}` | **ATR14:** `${result['atr14']:,.1f}` (0.25x = `${atr_q:,.1f}`)",
         "",
         f"## Verdict: **{result['verdict']}**",
         f"> {result['reason']}",
         "",
         "## Layers (`G → A → T → E`)",
         f"- **G (Gatekeeper):** `{result['layer_g']['status']}` ({result['layer_g']['tier']}) — {result['layer_g']['reason']}",
-        f"- **A (Anchors):** `{result['layer_a']['band_status']}` | Res: {res_s} | Sup: {sup_s} | Inv: {inv_s}",
-        f"- **T (Trend):** `{result['layer_t']['state']}` — `EMA21` `${result['layer_t']['ema21']:,.1f}` ({result['layer_t']['pct_vs_ema21']:+.2f}%) | `SMA200` `${result['layer_t']['sma200']:,.1f}` ({result['layer_t']['pct_vs_sma200']:+.2f}%)",
+        f"- **A (Anchors):** `{result['layer_a']['band_status']}` | Protective Trim: `{pt_state}` | Tol: `±{tol_pct:.2f}%` | Res: {res_s} | Sup: {sup_s} | Inv: {inv_s}",
+        f"- **T (Trend):** `{result['layer_t']['state']}` (`{sh_str}`) — `EMA21` `${result['layer_t']['ema21']:,.1f}` ({result['layer_t']['pct_vs_ema21']:+.2f}%) | `SMA200` `${result['layer_t']['sma200']:,.1f}` ({result['layer_t']['pct_vs_sma200']:+.2f}%)",
         f"- **E (Economy):** `{result['layer_e']['state']}` | Data Gaps: `{gaps}`",
         "",
     ]

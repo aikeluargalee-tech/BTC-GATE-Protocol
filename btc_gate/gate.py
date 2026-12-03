@@ -153,7 +153,7 @@ def classify_economy(macro: dict[str, Any]) -> dict[str, Any]:
     elif not gaps and friendly_votes == 3:
         state = "ALL_FRIENDLY"
     elif hostile_votes >= 2 and friendly_votes == 0:
-        state = "ALL_HOSTILE"
+        state = "HOSTILE_PARTIAL"
     else:
         state = "MIXED"
 
@@ -289,7 +289,7 @@ def evaluate_gate(snapshot: dict[str, Any], calendar: dict[str, Any], cfg: dict[
             size_mult *= 0.5
         elif layer_t["state"] == "RANGE":
             size_mult *= 0.5
-        if layer_e["state"] == "ALL_HOSTILE":
+        if layer_e["state"] in ("ALL_HOSTILE", "HOSTILE_PARTIAL"):
             size_mult *= 0.5
         if size_mult < float(cfg["sizing"]["min_tradeable_multiplier"]):
             return _bundle(
@@ -392,7 +392,7 @@ def _describe_band(
     if sup_lvl and abs(live_price - sup_lvl) / sup_lvl <= tol_pct:
         return f"TOUCHING_SUPPORT (${sup_lvl:,.1f})"
     if inv_lvl and live_price < inv_lvl:
-        return f"BELOW_INVALIDATION_LIVE (${inv_lvl:,.1f})"
+        return f"INTRADAY_INVALIDATION_BREACH — DAILY_CONFIRMATION_PENDING (${inv_lvl:,.1f})"
     if sup_lvl and live_price < sup_lvl:
         return f"BELOW_SUPPORT_LIVE (${sup_lvl:,.1f})"
     if res_lvl and live_price > res_lvl:
@@ -425,7 +425,12 @@ def _bundle(
         "atr14": round(atr14_val, 2),
         "anchors": anchors,
         "layer_g": layer_g,
-        "layer_a": {"band_status": band_status},
+        "layer_a": {
+            "band_status": band_status,
+            "protective_trim_triggered": verdict == "PROTECTIVE_TRIM",
+            "touch_tolerance_pct": 0.50,
+            "atr_quarter": round(0.25 * atr14_val, 2),
+        },
         "layer_t": layer_t,
         "layer_e": layer_e,
         "verdict": verdict,

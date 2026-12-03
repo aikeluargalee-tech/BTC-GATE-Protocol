@@ -131,13 +131,15 @@ class GateInvariantTests(unittest.TestCase):
         snap = {
             "btc_1d": {"source": "TEST", "fetched_utc": "2026-11-07T01:00:00Z", "live_price": 51866.8, "closed_bars": bars_1d},
             "btc_4h": {"closed_bars": _make_closed_4h()},
-            "dxy": {"status": "DATA_GAP"},
-            "dfii10": {"status": "DATA_GAP"},
+            "dxy": {"status": "OK", "direction": "RISING", "value": 104.9, "chg_5d_pct": 1.0},
+            "dfii10": {"status": "OK", "direction": "RISING", "value": 2.88, "chg_5d_pp": 0.09},
             "etf_flows": {"status": "DATA_GAP"},
         }
         res = evaluate_gate(snap, self.cal_clear, self.cfg)
         self.assertEqual(res["verdict"], "WATCH")
-        self.assertTrue(res["layer_a"]["band_status"].startswith("BELOW_INVALIDATION_LIVE"))
+        self.assertTrue(res["layer_a"]["band_status"].startswith("INTRADAY_INVALIDATION_BREACH"))
+        self.assertFalse(res["layer_a"]["protective_trim_triggered"])
+        self.assertEqual(res["layer_e"]["state"], "HOSTILE_PARTIAL")
 
     def test_live_above_resistance_not_labeled_mid_range(self) -> None:
         bars_1d = _make_closed_1d()
