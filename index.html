@@ -34,6 +34,9 @@
   @keyframes fl{from{box-shadow:0 0 0 2px #24303b inset}to{box-shadow:none}}
   button{font:inherit;font-size:14px;padding:9px 16px;border-radius:10px;cursor:pointer;
          border:1px solid var(--line);color:var(--fg);background:var(--card)}
+  .btn-link{display:inline-flex;align-items:center;font:inherit;font-size:14px;padding:9px 16px;border-radius:10px;
+            border:1px solid var(--line);color:var(--fg);background:var(--card);text-decoration:none}
+  .btn-link:hover{border-color:#3a4c5c;text-decoration:none}
   button.primary{background:#183028;border-color:#2d5e4a}
   button.secondary{background:#24303b;border-color:#3a4c5c}
   button:active{transform:translateY(1px)}
@@ -67,6 +70,7 @@
     <button class="primary" id="copy-pack">Copy Pack</button>
     <button class="secondary" id="copy-full">Copy Pack + Spec</button>
     <button id="refresh">Refresh</button>
+    <a class="btn-link" href="https://github.com/aikeluargalee-tech/BTC-GATE-Protocol/actions/workflows/build.yml" target="_blank" rel="noopener">Run Workflow ↗</a>
   </div>
   <div class="check" id="status-line"></div>
   <p class="note">
