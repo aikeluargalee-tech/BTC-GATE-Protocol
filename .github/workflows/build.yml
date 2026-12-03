@@ -1,0 +1,46 @@
+name: build gate pack
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gate-pack
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pyyaml rich websockets
+
+      - name: Run GATE v1.2 daily check & update journal
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python run.py
+
+      - name: Verify GATE invariants
+        run: python -m unittest discover -s tests
+
+      - name: Commit pack and journal if changed
+        run: |
+          git config user.name  "gate-bot"
+          git config user.email "gate-bot@users.noreply.github.com"
+          git add pack.md pack.json journal.md journal.csv data/gate.db
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "gate $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

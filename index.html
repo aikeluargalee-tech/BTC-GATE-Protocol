@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE Protocol v1.2 — BTC/USDT Spot Decision Filter</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121923;
+      --border: #233042;
+      --text: #e6edf3;
+      --muted: #8b9bb4;
+      --green: #2ea043;
+      --yellow: #d29922;
+      --cyan: #39c5cf;
+      --red: #f85149;
+    }
+    body {
+      margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+    .WAIT { background: var(--yellow); color: #000; }
+    .WATCH { background: var(--cyan); color: #000; }
+    .EXECUTABLE_WITH_RULES { background: var(--green); color: #000; }
+    .PROTECTIVE_TRIM { background: var(--red); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .card h3 { margin: 0 0 8px 0; font-size: 13px; color: var(--cyan); text-transform: uppercase; }
+    .val { font-size: 20px; font-weight: 700; }
+    .sub { font-size: 12px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1 style="margin:0;font-size:20px;">GATE PROTOCOL v1.2 — BTC/USDT SPOT FILTER</h1>
+      <div class="sub" id="meta">Loading pack.json...</div>
+    </div>
+    <div id="verdict-badge" class="badge WAIT">LOADING</div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Verdict Reason</h3>
+    <div id="reason" style="font-size:14px;">-</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Layer G — Gatekeeper</h3><div class="val" id="g-val">-</div><div class="sub" id="g-sub">-</div></div>
+    <div class="card"><h3>Layer A — Anchors (1D)</h3><div class="val" id="a-val">-</div><div class="sub" id="a-sub">-</div></div>
+    <div class="card"><h3>Layer T — Trend (1D)</h3><div class="val" id="t-val">-</div><div class="sub" id="t-sub">-</div></div>
+    <div class="card"><h3>Layer E — Economy</h3><div class="val" id="e-val">-</div><div class="sub" id="e-sub">-</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Daily Journal (<a href="./journal.csv">journal.csv</a> · <a href="./pack.md">pack.md</a>)</h3>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Date</th><th>Closed 1D</th><th>Anchors (Res/Sup/Inv)</th><th>G/T/E</th><th>Verdict</th><th>Plan / Alerts</th></tr></thead>
+        <tbody id="j-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+async function load() {
+  const pack = await (await fetch('./pack.json?_=' + Date.now())).json();
+  document.getElementById('meta').textContent = `Evaluated: ${pack.evaluated_utc} | Source: ${pack.source} | Live: $${pack.live_price.toLocaleString()} | Closed 1D (${pack.last_closed_1d.date}): $${pack.last_closed_1d.close.toLocaleString()}`;
+  const badge = document.getElementById('verdict-badge');
+  badge.textContent = pack.verdict;
+  badge.className = 'badge ' + pack.verdict;
+  document.getElementById('reason').textContent = pack.reason;
+
+  document.getElementById('g-val').textContent = pack.layer_g.status;
+  document.getElementById('g-sub').textContent = pack.layer_g.reason;
+
+  const a = pack.anchors;
+  document.getElementById('a-val').textContent = pack.layer_a.band_status;
+  document.getElementById('a-sub').textContent = `Res $${a.resistance?.price?.toLocaleString() ?? '-'} / Sup $${a.support?.price?.toLocaleString() ?? '-'} / Inv $${a.invalidation?.price?.toLocaleString() ?? '-'}`;
+
+  document.getElementById('t-val').textContent = pack.layer_t.state;
+  document.getElementById('t-sub').textContent = `EMA21 $${pack.layer_t.ema21.toLocaleString()} (${pack.layer_t.pct_vs_ema21}%) | SMA200 $${pack.layer_t.sma200.toLocaleString()} (${pack.layer_t.pct_vs_sma200}%)`;
+
+  document.getElementById('e-val').textContent = pack.layer_e.state;
+  document.getElementById('e-sub').textContent = `Gaps: ${pack.layer_e.data_gaps.join(', ') || 'None'}`;
+
+  const csvText = await (await fetch('./journal.csv?_=' + Date.now())).text();
+  const rows = csvText.trim().split('\n').slice(1, 15);
+  const tbody = document.getElementById('j-body');
+  rows.forEach(line => {
+    const cols = line.split(',');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${cols[0]}</td><td>$${Number(cols[2]).toLocaleString()}</td><td>$${Number(cols[4]).toLocaleString()} / $${Number(cols[5]).toLocaleString()} / $${Number(cols[6]).toLocaleString()}</td><td>${cols[8]}/${cols[9]}/${cols[10]}</td><td><b>${cols[11]}</b></td><td>${cols[13]}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+load().catch(e => { document.getElementById('reason').textContent = 'Failed to load pack.json: ' + e; });
+</script>
+</body>
+</html>

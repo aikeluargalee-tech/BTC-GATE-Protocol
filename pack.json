@@ -1,0 +1,151 @@
+{
+  "protocol_version": "1.2",
+  "evaluated_utc": "2026-12-03T01:28:13Z",
+  "source": "OKX",
+  "live_price": 59397.7,
+  "last_closed_1d": {
+    "ts_utc": "2026-12-02T00:00:00Z",
+    "date": "2026-12-02",
+    "open_ms": 1796169600000,
+    "closed": true,
+    "open": 59693.0,
+    "high": 60746.7,
+    "low": 58790.2,
+    "close": 58934.2,
+    "volume": 5115.81094067
+  },
+  "atr14": 2763.66,
+  "anchors": {
+    "resistance": {
+      "date": "2026-11-27",
+      "price": 62234.3,
+      "tag": "OBSERVED"
+    },
+    "support": {
+      "date": "2026-11-25",
+      "price": 57300.0,
+      "tag": "OBSERVED"
+    },
+    "invalidation": {
+      "date": "2026-11-21",
+      "price": 55134.0,
+      "tag": "OBSERVED"
+    },
+    "swing_highs": [
+      {
+        "date": "2026-10-12",
+        "price": 84361.6,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-10-21",
+        "price": 84899.6,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-10-29",
+        "price": 81970.4,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-11-04",
+        "price": 81200.0,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-11-23",
+        "price": 64600.0,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-11-27",
+        "price": 62234.3,
+        "tag": "OBSERVED"
+      }
+    ],
+    "swing_lows": [
+      {
+        "date": "2026-10-15",
+        "price": 79775.1,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-10-24",
+        "price": 79220.1,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-10-30",
+        "price": 76265.2,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-11-15",
+        "price": 62000.0,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-11-21",
+        "price": 55134.0,
+        "tag": "OBSERVED"
+      },
+      {
+        "date": "2026-11-25",
+        "price": 57300.0,
+        "tag": "OBSERVED"
+      }
+    ]
+  },
+  "layer_g": {
+    "status": "CLEAR",
+    "tier": "NONE",
+    "reason": "No qualifying Tier-1/Tier-2 event in window",
+    "active_events": [],
+    "size_multiplier": 1.0
+  },
+  "layer_a": {
+    "band_status": "MID_RANGE"
+  },
+  "layer_t": {
+    "state": "BEAR",
+    "note": "Price below 1D EMA21 & SMA200 with descending swings",
+    "ema21": 63064.41,
+    "sma200": 71368.26,
+    "pct_vs_ema21": -6.55,
+    "pct_vs_sma200": -17.42
+  },
+  "layer_e": {
+    "state": "ALL_HOSTILE",
+    "data_gaps": [
+      "etf_20d_netflows"
+    ],
+    "dxy": {
+      "status": "OK",
+      "date": "2026-12-03",
+      "value": 104.933,
+      "chg_5d_pct": 1.08,
+      "chg_20d_pct": 3.01,
+      "direction": "RISING"
+    },
+    "dfii10": {
+      "status": "OK",
+      "source": "FRED API",
+      "date": "2026-12-01",
+      "value": 2.88,
+      "chg_5d_pp": 0.09,
+      "chg_20d_pp": 0.28,
+      "direction": "RISING"
+    },
+    "etf_flows": {
+      "status": "DATA_GAP",
+      "error": "No automated 20D BTC spot ETF netflow feed configured (never zero-filled)"
+    }
+  },
+  "verdict": "WAIT",
+  "reason": "Mid-range between OBSERVED Anchors; alerts set",
+  "plan": null,
+  "economics": {
+    "round_trip_cost_pct": 0.3,
+    "min_target_pct": 0.45
+  }
+}

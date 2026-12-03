@@ -1,0 +1,22 @@
+pair: BTC-USDT
+venue: OKX
+fee_per_side_pct: 0.10
+slippage_roundtrip_pct: 0.10
+min_target_multiple: 1.5
+
+anchors:
+  lookback_1d_bars: 120
+  pivot_left_right: 3          # 7-bar fractal pivot (3 left, 3 right)
+  touch_tolerance_pct: 0.50    # +/- 0.50% around Anchor triggers WATCH
+  sweep_timeframe: 4h
+  sweep_max_bars: 3            # <= 3 closed 4H bars (12h) to reclaim
+
+sizing:
+  default_risk_pct: 0.75       # 0.5% - 1.0% portfolio risk
+  max_usdt_allocation_pct: 30.0
+  min_tradeable_multiplier: 0.25
+
+gatekeeper:
+  tier1_window_hours: 48
+  tier2_window_hours: 24
+  shock_cooldown_hours: 4

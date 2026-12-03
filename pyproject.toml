@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btc-gate-protocol"
+version = "1.2.0"
+description = "GATE Protocol v1.2 — Read-only G->A->T->E decision filter, CLI, and Live TUI HUD for BTC/USDT spot swing trading"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6.0",
+  "rich>=13.7",
+  "websockets>=12.0",
+]
+
+[project.scripts]
+gate = "btc_gate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["btc_gate*"]
