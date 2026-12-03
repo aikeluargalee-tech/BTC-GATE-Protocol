@@ -1,8 +1,8 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-03T13:30:01Z",
+  "evaluated_utc": "2026-12-03T13:34:19Z",
   "source": "OKX",
-  "live_price": 51866.8,
+  "live_price": 51875.5,
   "last_closed_1d": {
     "ts_utc": "2026-12-02T00:00:00Z",
     "date": "2026-12-02",
@@ -99,13 +99,13 @@
   "layer_g": {
     "status": "EVENT_WINDOW",
     "tier": "TIER_2",
-    "reason": "US Non-Farm Payrolls (Nov 2026) (Tier 2, +24.0h) \u2014 stand down until post-event 1D UTC close",
+    "reason": "US Non-Farm Payrolls (Nov 2026) (Tier 2, +23.9h) \u2014 stand down until post-event 1D UTC close",
     "active_events": [
       {
         "name": "US Non-Farm Payrolls (Nov 2026)",
         "tier": 2,
         "timestamp_utc": "2026-12-04T13:30:00Z",
-        "hours_to_event": 24.0
+        "hours_to_event": 23.9
       }
     ],
     "size_multiplier": 0.5
@@ -122,22 +122,26 @@
     "pct_vs_sma200": -17.42
   },
   "layer_e": {
-    "state": "MIXED",
+    "state": "ALL_HOSTILE",
     "data_gaps": [
-      "dfii10",
       "etf_20d_netflows"
     ],
     "dxy": {
       "status": "OK",
       "date": "2026-12-03",
-      "value": 104.996,
-      "chg_5d_pct": 1.28,
-      "chg_20d_pct": 3.43,
+      "value": 105.008,
+      "chg_5d_pct": 1.29,
+      "chg_20d_pct": 3.45,
       "direction": "RISING"
     },
     "dfii10": {
-      "status": "DATA_GAP",
-      "error": "could not convert string to float: ''"
+      "status": "OK",
+      "source": "FRED API",
+      "date": "2026-12-01",
+      "value": 2.88,
+      "chg_5d_pp": 0.09,
+      "chg_20d_pp": 0.28,
+      "direction": "RISING"
     },
     "etf_flows": {
       "status": "DATA_GAP",
@@ -145,7 +149,7 @@
     }
   },
   "verdict": "WAIT",
-  "reason": "Gatekeeper (TIER_2): US Non-Farm Payrolls (Nov 2026) (Tier 2, +24.0h) \u2014 stand down until post-event 1D UTC close",
+  "reason": "Gatekeeper (TIER_2): US Non-Farm Payrolls (Nov 2026) (Tier 2, +23.9h) \u2014 stand down until post-event 1D UTC close",
   "plan": null,
   "economics": {
     "round_trip_cost_pct": 0.3,
