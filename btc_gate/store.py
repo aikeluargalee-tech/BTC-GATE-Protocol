@@ -202,11 +202,11 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
 
     report_num = result.get("report_number") or 1
     dt_utc = datetime.datetime.fromisoformat(result["evaluated_utc"].replace("Z", "+00:00"))
-    dt_myt = dt_utc + datetime.timedelta(hours=8)
+    dt_sgt = dt_utc + datetime.timedelta(hours=8)
     completeness = "PARTIAL" if result["layer_e"]["data_gaps"] else "COMPLETE"
 
     md = [
-        f"# PACK {report_num} · built {dt_utc:%Y-%m-%d %H:%M:%S} UTC / {dt_myt:%Y-%m-%d %H:%M:%S} MYT · gate v{result['protocol_version']} · {completeness}",
+        f"# PACK {report_num} · built {dt_utc:%Y-%m-%d %H:%M:%S} UTC / {dt_sgt:%Y-%m-%d %H:%M:%S} SGT · gate v{result['protocol_version']} · {completeness}",
         "",
         "## GATE Protocol v1.2 — Daily Status Pack",
         f"- **Evaluated (UTC):** `{result['evaluated_utc']}`",
