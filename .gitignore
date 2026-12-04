@@ -7,4 +7,3 @@ dist/
 build/
 .pytest_cache/
 .env
-data/gate.db
