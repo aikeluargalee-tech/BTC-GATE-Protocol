@@ -200,11 +200,15 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
     atr_q = result["layer_a"].get("atr_quarter", 0.0)
     sh_str = " -> ".join(f"${p['price']:,.0f}" for p in a.get("swing_highs", [])[-4:]) or "N/A"
 
-    report_num = result.get("report_number")
-    report_tag = f" · Report #{report_num:04d}" if report_num is not None else ""
+    report_num = result.get("report_number") or 1
+    dt_utc = datetime.datetime.fromisoformat(result["evaluated_utc"].replace("Z", "+00:00"))
+    dt_myt = dt_utc + datetime.timedelta(hours=8)
+    completeness = "PARTIAL" if result["layer_e"]["data_gaps"] else "COMPLETE"
 
     md = [
-        f"# GATE Protocol v1.2 — Daily Status Pack{report_tag}",
+        f"# PACK {report_num} · built {dt_utc:%Y-%m-%d %H:%M:%S} UTC / {dt_myt:%Y-%m-%d %H:%M:%S} MYT · gate v{result['protocol_version']} · {completeness}",
+        "",
+        "## GATE Protocol v1.2 — Daily Status Pack",
         f"- **Evaluated (UTC):** `{result['evaluated_utc']}`",
         f"- **Instrument:** `{result['source']} BTC-USDT SPOT` | **Live Price:** `${result['live_price']:,.1f}`",
         f"- **Latest Closed 1D:** `{result['last_closed_1d']['date']}` Close `${result['last_closed_1d']['close']:,.1f}` | **ATR14:** `${result['atr14']:,.1f}` (0.25x = `${atr_q:,.1f}`)",
