@@ -159,6 +159,54 @@ class ELayerTests(unittest.TestCase):
             self.assertIn("BTC-AI-Navigator metrics.json", pack)
             self.assertIn("US Treasury Real Yield Curve (10Y)", pack)
 
+    def test_persistence_contract_db_tracked_and_report_number_continues(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        gitignore = (repo / ".gitignore").read_text(encoding="utf-8")
+        build_yml = (repo / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+        self.assertNotIn("data/gate.db", gitignore)
+        self.assertIn("data/gate.db", build_yml)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "SPEC_v1.2.md").write_text("# spec\n", encoding="utf-8")
+            base = {
+                "protocol_version": "1.2",
+                "evaluated_utc": "2026-12-04T01:39:19Z",
+                "source": "OKX",
+                "live_price": 52659.4,
+                "last_closed_1d": {"date": "2026-12-03", "close": 52847.0},
+                "atr14": 3194.5,
+                "anchors": {
+                    "resistance": {"price": 62234.3, "date": "2026-11-27", "tag": "OBSERVED"},
+                    "support": None,
+                    "invalidation": {"price": 55134.0, "date": "2026-11-21", "tag": "OBSERVED"},
+                    "swing_highs": [{"price": 62234.3}],
+                },
+                "layer_g": {"status": "CLEAR", "tier": "NONE", "reason": "No qualifying event"},
+                "layer_a": {"band_status": "MID_RANGE", "protective_trim_triggered": False, "touch_tolerance_pct": 0.5, "atr_quarter": 798.6},
+                "layer_t": {"state": "BEAR", "ema21": 62135.6, "pct_vs_ema21": -14.95, "sma200": 71245.2, "pct_vs_sma200": -25.82},
+                "layer_e": {"state": "MIXED", "data_gaps": ["etf_20d_netflows"], "dxy": {"status": "DATA_GAP"}, "dfii10": {"status": "DATA_GAP"}, "etf_flows": {"status": "DATA_GAP"}},
+                "verdict": "WAIT",
+                "reason": "test",
+                "plan": None,
+            }
+            first = json.loads(json.dumps(base))
+            second = json.loads(json.dumps(base))
+            second["evaluated_utc"] = "2026-12-05T01:39:19Z"
+            second["last_closed_1d"] = {"date": "2026-12-04", "close": 53000.0}
+            record_check(first, root)
+            record_check(second, root)
+            import csv, sqlite3
+            rows = list(csv.DictReader((root / "journal.csv").open(encoding="utf-8")))
+            self.assertEqual(len(rows), 2)
+            conn = sqlite3.connect(root / "data" / "gate.db")
+            try:
+                rn = int(conn.execute("SELECT value FROM meta WHERE key='report_number'").fetchone()[0])
+            finally:
+                conn.close()
+            self.assertEqual(rn, 2)
+            self.assertIn("PACK 2", (root / "pack.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
