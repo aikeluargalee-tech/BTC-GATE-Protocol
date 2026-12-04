@@ -192,7 +192,7 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
 
     a = result["anchors"]
     res_s = f"${a['resistance']['price']:,.1f} ({a['resistance']['date']}, OBSERVED)" if a["resistance"] else "N/A"
-    sup_s = f"${a['support']['price']:,.1f} ({a['support']['date']}, OBSERVED)" if a["support"] else "N/A"
+    sup_s = f"${a['support']['price']:,.1f} ({a['support']['date']}, OBSERVED)" if a["support"] else "BELOW_ALL_OBSERVED_LOWS"
     inv_s = f"${a['invalidation']['price']:,.1f} ({a['invalidation']['date']}, OBSERVED)" if a["invalidation"] else "N/A"
     gaps = ", ".join(result["layer_e"]["data_gaps"]) or "None"
     pt_state = "TRIGGERED" if result["layer_a"].get("protective_trim_triggered") else "NOT_TRIGGERED"
@@ -204,6 +204,58 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
     dt_utc = datetime.datetime.fromisoformat(result["evaluated_utc"].replace("Z", "+00:00"))
     dt_sgt = dt_utc + datetime.timedelta(hours=8)
     completeness = "PARTIAL" if result["layer_e"]["data_gaps"] else "COMPLETE"
+
+    def _fmt_pp(v: Any) -> str:
+        try:
+            return f"{float(v):+.2f}pp"
+        except Exception:
+            return "N/A"
+
+    def _fmt_pct(v: Any) -> str:
+        try:
+            return f"{float(v):+.2f}%"
+        except Exception:
+            return "N/A"
+
+    def _fmt_usd_m(v: Any) -> str:
+        try:
+            return f"{float(v):+,.1f}M USD"
+        except Exception:
+            return "N/A"
+
+    dxy = result["layer_e"].get("dxy", {})
+    dfii10 = result["layer_e"].get("dfii10", {})
+    etf = result["layer_e"].get("etf_flows", {})
+
+    dxy_line = f"- **DXY:** `{dxy.get('status', 'DATA_GAP')}`"
+    if dxy.get("status") == "OK":
+        dxy_line = (
+            f"- **DXY:** `{dxy.get('value')}` ({_fmt_pct(dxy.get('chg_5d_pct'))} 5d, {_fmt_pct(dxy.get('chg_20d_pct'))} 20d) | "
+            f"Dir: `{dxy.get('direction')}` | Source: `{dxy.get('source', 'Yahoo DX-Y.NYB')}` | Date: `{dxy.get('date')}`"
+        )
+    else:
+        dxy_line += f" | {dxy.get('error', 'unavailable')}"
+
+    ry_line = f"- **10Y Real Yield:** `{dfii10.get('status', 'DATA_GAP')}`"
+    if dfii10.get("status") == "OK":
+        ry_line = (
+            f"- **10Y Real Yield:** `{dfii10.get('value')}%` ({_fmt_pp(dfii10.get('chg_5d_pp'))} 5d, {_fmt_pp(dfii10.get('chg_20d_pp'))} 20d) | "
+            f"Dir: `{dfii10.get('direction')}` | Source: `{dfii10.get('source')}` | Date: `{dfii10.get('date')}`"
+        )
+    else:
+        ry_line += f" | {dfii10.get('error', 'unavailable')}"
+
+    etf_line = f"- **ETF 20D:** `{etf.get('status', 'DATA_GAP')}`"
+    if etf.get("status") == "OK":
+        etf_line = (
+            f"- **ETF 20D:** `{_fmt_usd_m(etf.get('netflow_20d_usd_m'))}` | Dir: `{etf.get('direction')}` | "
+            f"Source: `{etf.get('source')}` | Window: `{etf.get('window_20d_start','?')}`..`{etf.get('window_20d_end','?')}` "
+            f"({etf.get('trading_days_20d','?')} trading days)"
+        )
+        if etf.get("excludes"):
+            etf_line += f" | Excludes: `{','.join(str(x) for x in etf['excludes'])}`"
+    else:
+        etf_line += f" | {etf.get('error', 'unavailable')}"
 
     md = [
         f"# PACK {report_num} · built {dt_utc:%Y-%m-%d %H:%M:%S} UTC / {dt_sgt:%Y-%m-%d %H:%M:%S} SGT · gate v{result['protocol_version']} · {completeness}",
@@ -221,6 +273,9 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
         f"- **A (Anchors):** `{result['layer_a']['band_status']}` | Protective Trim: `{pt_state}` | Tol: `±{tol_pct:.2f}%` | Res: {res_s} | Sup: {sup_s} | Inv: {inv_s}",
         f"- **T (Trend):** `{result['layer_t']['state']}` (`{sh_str}`) — `EMA21` `${result['layer_t']['ema21']:,.1f}` ({result['layer_t']['pct_vs_ema21']:+.2f}%) | `SMA200` `${result['layer_t']['sma200']:,.1f}` ({result['layer_t']['pct_vs_sma200']:+.2f}%)",
         f"- **E (Economy):** `{result['layer_e']['state']}` | Data Gaps: `{gaps}`",
+        dxy_line,
+        ry_line,
+        etf_line,
         "",
     ]
     if result.get("plan"):
