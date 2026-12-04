@@ -36,6 +36,14 @@ def _ensure_db(db_path: Path) -> sqlite3.Connection:
         )
         """
     )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+        """
+    )
     conn.commit()
     return conn
 
@@ -61,6 +69,16 @@ def record_check(result: dict[str, Any], root: Path) -> None:
 
     conn = _ensure_db(root / "data" / "gate.db")
     try:
+        cur_num_row = conn.execute(
+            "SELECT value FROM meta WHERE key = 'report_number'"
+        ).fetchone()
+        report_num = (int(cur_num_row[0]) + 1) if cur_num_row else 1
+        conn.execute(
+            "INSERT INTO meta (key, value) VALUES ('report_number', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            (str(report_num),),
+        )
+        result["report_number"] = report_num
+
         existing = conn.execute(
             "SELECT outcome_2w FROM daily_checks WHERE date_utc = ?", (date_utc,)
         ).fetchone()
@@ -182,8 +200,11 @@ def _write_pack_files(result: dict[str, Any], root: Path) -> None:
     atr_q = result["layer_a"].get("atr_quarter", 0.0)
     sh_str = " -> ".join(f"${p['price']:,.0f}" for p in a.get("swing_highs", [])[-4:]) or "N/A"
 
+    report_num = result.get("report_number")
+    report_tag = f" · Report #{report_num:04d}" if report_num is not None else ""
+
     md = [
-        "# GATE Protocol v1.2 — Daily Status Pack",
+        f"# GATE Protocol v1.2 — Daily Status Pack{report_tag}",
         f"- **Evaluated (UTC):** `{result['evaluated_utc']}`",
         f"- **Instrument:** `{result['source']} BTC-USDT SPOT` | **Live Price:** `${result['live_price']:,.1f}`",
         f"- **Latest Closed 1D:** `{result['last_closed_1d']['date']}` Close `${result['last_closed_1d']['close']:,.1f}` | **ATR14:** `${result['atr14']:,.1f}` (0.25x = `${atr_q:,.1f}`)",

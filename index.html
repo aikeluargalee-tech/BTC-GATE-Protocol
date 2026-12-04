@@ -147,7 +147,8 @@ async function loadAll(manual = false) {
     packMd = await mdRes.text();
     const csvText = await csvRes.text();
 
-    document.getElementById("asof").textContent = `${pack.evaluated_utc} (${pack.source})`;
+    const rep = pack.report_number ? `Report #${String(pack.report_number).padStart(4, "0")} · ` : "";
+    document.getElementById("asof").textContent = `${rep}${pack.evaluated_utc} (${pack.source})`;
 
     const gaps = pack.layer_e?.data_gaps || [];
     const health = document.getElementById("health");
