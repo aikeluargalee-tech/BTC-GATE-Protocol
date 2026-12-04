@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name  "gate-bot"
           git config user.email "gate-bot@users.noreply.github.com"
-          git add pack.md pack-full.md pack.json journal.md journal.csv data/gate.db
+          git add pack.md pack-full.md pack.json journal.md journal.csv
           if git diff --cached --quiet; then
             echo "no change"
           else
