@@ -1,31 +1,27 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-03T13:51:22Z",
+  "evaluated_utc": "2026-12-04T00:44:54Z",
   "source": "OKX",
-  "live_price": 52695.3,
+  "live_price": 53144.2,
   "last_closed_1d": {
-    "ts_utc": "2026-12-02T00:00:00Z",
-    "date": "2026-12-02",
-    "open_ms": 1796169600000,
+    "ts_utc": "2026-12-03T00:00:00Z",
+    "date": "2026-12-03",
+    "open_ms": 1796256000000,
     "closed": true,
-    "open": 59693.0,
-    "high": 60746.7,
-    "low": 58790.2,
-    "close": 58934.2,
-    "volume": 5115.81094067
+    "open": 58939.5,
+    "high": 59642.1,
+    "low": 50847.0,
+    "close": 52847.0,
+    "volume": 50117.96922647
   },
-  "atr14": 2763.66,
+  "atr14": 3194.48,
   "anchors": {
     "resistance": {
       "date": "2026-11-27",
       "price": 62234.3,
       "tag": "OBSERVED"
     },
-    "support": {
-      "date": "2026-11-25",
-      "price": 57300.0,
-      "tag": "OBSERVED"
-    },
+    "support": null,
     "invalidation": {
       "date": "2026-11-21",
       "price": 55134.0,
@@ -99,30 +95,30 @@
   "layer_g": {
     "status": "EVENT_WINDOW",
     "tier": "TIER_2",
-    "reason": "US Non-Farm Payrolls (Nov 2026) (Tier 2, +23.6h) \u2014 stand down until post-event 1D UTC close",
+    "reason": "US Non-Farm Payrolls (Nov 2026) (Tier 2, +12.8h) \u2014 stand down until post-event 1D UTC close",
     "active_events": [
       {
         "name": "US Non-Farm Payrolls (Nov 2026)",
         "tier": 2,
         "timestamp_utc": "2026-12-04T13:30:00Z",
-        "hours_to_event": 23.6
+        "hours_to_event": 12.8
       }
     ],
     "size_multiplier": 0.5
   },
   "layer_a": {
-    "band_status": "INTRADAY_INVALIDATION_BREACH \u2014 DAILY_CONFIRMATION_PENDING ($55,134.0)",
-    "protective_trim_triggered": false,
+    "band_status": "INVALIDATION_BROKEN (< 55,134.0)",
+    "protective_trim_triggered": true,
     "touch_tolerance_pct": 0.5,
-    "atr_quarter": 690.92
+    "atr_quarter": 798.62
   },
   "layer_t": {
     "state": "BEAR",
     "note": "Price below 1D EMA21 & SMA200 with descending swings",
-    "ema21": 63064.41,
-    "sma200": 71368.26,
-    "pct_vs_ema21": -6.55,
-    "pct_vs_sma200": -17.42
+    "ema21": 62135.56,
+    "sma200": 71245.21,
+    "pct_vs_ema21": -14.95,
+    "pct_vs_sma200": -25.82
   },
   "layer_e": {
     "state": "HOSTILE_PARTIAL",
@@ -132,18 +128,18 @@
     "dxy": {
       "status": "OK",
       "date": "2026-12-03",
-      "value": 104.987,
-      "chg_5d_pct": 1.27,
-      "chg_20d_pct": 3.43,
+      "value": 105.051,
+      "chg_5d_pct": 1.33,
+      "chg_20d_pct": 3.49,
       "direction": "RISING"
     },
     "dfii10": {
       "status": "OK",
       "source": "FRED API",
-      "date": "2026-12-01",
-      "value": 2.88,
-      "chg_5d_pp": 0.09,
-      "chg_20d_pp": 0.28,
+      "date": "2026-12-02",
+      "value": 2.91,
+      "chg_5d_pp": 0.12,
+      "chg_20d_pp": 0.29,
       "direction": "RISING"
     },
     "etf_flows": {
@@ -151,9 +147,15 @@
       "error": "No automated 20D BTC spot ETF netflow feed configured (never zero-filled)"
     }
   },
-  "verdict": "WAIT",
-  "reason": "Gatekeeper (TIER_2): US Non-Farm Payrolls (Nov 2026) (Tier 2, +23.6h) \u2014 stand down until post-event 1D UTC close",
-  "plan": null,
+  "verdict": "PROTECTIVE_TRIM",
+  "reason": "Closed 1D bar (2026-12-03) closed at $52,847.0 below invalidation $55,134.0 (exempt from Layer G)",
+  "plan": {
+    "archetype": "Protective Trim",
+    "action": "REDUCE_BTC_TACTICAL",
+    "entry_zone": "Spot market / tight limit near $53,144.2",
+    "invalidation": "Reclaim above $55,134.0 on 1D UTC close",
+    "size_note": "Per pre-written protective trim rules (exempt from Layer G blackout)"
+  },
   "economics": {
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
