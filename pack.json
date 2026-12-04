@@ -1,8 +1,8 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-04T13:26:45Z",
+  "evaluated_utc": "2026-12-04T15:08:31Z",
   "source": "OKX",
-  "live_price": 51819.8,
+  "live_price": 51348.1,
   "last_closed_1d": {
     "ts_utc": "2026-12-03T00:00:00Z",
     "date": "2026-12-03",
@@ -95,13 +95,13 @@
   "layer_g": {
     "status": "EVENT_WINDOW",
     "tier": "TIER_2",
-    "reason": "US Non-Farm Payrolls (Nov 2026) (Tier 2, +0.1h) \u2014 stand down until post-event 1D UTC close",
+    "reason": "US Non-Farm Payrolls (Nov 2026) (Tier 2, -1.6h) \u2014 stand down until post-event 1D UTC close",
     "active_events": [
       {
         "name": "US Non-Farm Payrolls (Nov 2026)",
         "tier": 2,
         "timestamp_utc": "2026-12-04T13:30:00Z",
-        "hours_to_event": 0.1
+        "hours_to_event": -1.6
       }
     ],
     "size_multiplier": 0.5
@@ -127,9 +127,9 @@
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
       "date": "2026-12-04",
-      "value": 105.205,
-      "chg_5d_pct": 1.15,
-      "chg_20d_pct": 3.6,
+      "value": 104.857,
+      "chg_5d_pct": 0.81,
+      "chg_20d_pct": 3.26,
       "direction": "RISING"
     },
     "dfii10": {
@@ -160,7 +160,7 @@
   "plan": {
     "archetype": "Protective Trim",
     "action": "REDUCE_BTC_TACTICAL",
-    "entry_zone": "Spot market / tight limit near $51,819.8",
+    "entry_zone": "Spot market / tight limit near $51,348.1",
     "invalidation": "Reclaim above $55,134.0 on 1D UTC close",
     "size_note": "Per pre-written protective trim rules (exempt from Layer G blackout)"
   },
@@ -168,5 +168,5 @@
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 5
+  "report_number": 6
 }
