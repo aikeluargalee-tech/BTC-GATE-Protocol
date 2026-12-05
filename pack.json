@@ -1,8 +1,8 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-05T00:48:33Z",
+  "evaluated_utc": "2026-12-05T07:45:13Z",
   "source": "OKX",
-  "live_price": 44695.5,
+  "live_price": 44948.6,
   "last_closed_1d": {
     "ts_utc": "2026-12-04T00:00:00Z",
     "date": "2026-12-04",
@@ -120,9 +120,9 @@
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
       "date": "2026-12-04",
-      "value": 104.945,
-      "chg_5d_pct": 0.9,
-      "chg_20d_pct": 3.34,
+      "value": 104.9,
+      "chg_5d_pct": 0.86,
+      "chg_20d_pct": 3.3,
       "direction": "RISING"
     },
     "dfii10": {
@@ -136,16 +136,16 @@
     },
     "etf_flows": {
       "status": "OK",
-      "netflow_20d_usd_m": -5936.42,
+      "netflow_20d_usd_m": -5516.52,
       "direction": "OUTFLOWS",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
-      "window_20d_start": "2026-11-05",
-      "window_20d_end": "2026-12-03",
+      "window_20d_start": "2026-11-06",
+      "window_20d_end": "2026-12-04",
       "trading_days_20d": 20,
       "excludes": [
         "MSBT"
       ],
-      "as_of_ts": 1796256000
+      "as_of_ts": 1796342400
     }
   },
   "verdict": "PROTECTIVE_TRIM",
@@ -153,7 +153,7 @@
   "plan": {
     "archetype": "Protective Trim",
     "action": "REDUCE_BTC_TACTICAL",
-    "entry_zone": "Spot market / tight limit near $44,695.5",
+    "entry_zone": "Spot market / tight limit near $44,948.6",
     "invalidation": "Reclaim above $55,134.0 on 1D UTC close",
     "size_note": "Per pre-written protective trim rules (exempt from Layer G blackout)"
   },
@@ -161,5 +161,5 @@
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 8
+  "report_number": 9
 }

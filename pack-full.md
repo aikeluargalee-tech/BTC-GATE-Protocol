@@ -113,11 +113,11 @@ States:
 
 ---
 
-# PACK 8 · built 2026-12-05 00:48:33 UTC / 2026-12-05 08:48:33 SGT · gate v1.2 · COMPLETE
+# PACK 9 · built 2026-12-05 07:45:13 UTC / 2026-12-05 15:45:13 SGT · gate v1.2 · COMPLETE
 
 ## GATE Protocol v1.2 — Daily Status Pack
-- **Evaluated (UTC):** `2026-12-05T00:48:33Z`
-- **Instrument:** `OKX BTC-USDT SPOT` | **Live Price:** `$44,695.5`
+- **Evaluated (UTC):** `2026-12-05T07:45:13Z`
+- **Instrument:** `OKX BTC-USDT SPOT` | **Live Price:** `$44,948.6`
 - **Latest Closed 1D:** `2026-12-04` Close `$45,492.2` | **ATR14:** `$3,830.7` (0.25x = `$957.7`)
 
 ## Verdict: **PROTECTIVE_TRIM**
@@ -128,13 +128,13 @@ States:
 - **A (Anchors):** `INVALIDATION_BROKEN (< 55,134.0)` | Protective Trim: `TRIGGERED` | Tol: `±0.50%` | Res: $61,500.0 (2026-12-01, OBSERVED) | Sup: BELOW_ALL_OBSERVED_LOWS | Inv: $55,134.0 (2026-11-21, OBSERVED)
 - **T (Trend):** `BEAR` (`$81,200 -> $64,600 -> $62,234 -> $61,500`) — `EMA21` `$60,622.5` (-24.96%) | `SMA200` `$71,087.6` (-36.01%)
 - **E (Economy):** `ALL_HOSTILE` | Data Gaps: `None`
-- **DXY:** `104.945` (+0.90% 5d, +3.34% 20d) | Dir: `RISING` | Source: `Yahoo Finance (DX-Y.NYB)` | Date: `2026-12-04`
+- **DXY:** `104.9` (+0.86% 5d, +3.30% 20d) | Dir: `RISING` | Source: `Yahoo Finance (DX-Y.NYB)` | Date: `2026-12-04`
 - **10Y Real Yield:** `2.95%` (+0.22pp 5d, +0.30pp 20d) | Dir: `RISING` | Source: `FRED API (DFII10)` | Date: `2026-12-03`
-- **ETF 20D:** `-5,936.4M USD` | Dir: `OUTFLOWS` | Source: `BTC-AI-Navigator metrics.json (cmc)` | Window: `2026-11-05`..`2026-12-03` (20 trading days) | Excludes: `MSBT`
+- **ETF 20D:** `-5,516.5M USD` | Dir: `OUTFLOWS` | Source: `BTC-AI-Navigator metrics.json (cmc)` | Window: `2026-11-06`..`2026-12-04` (20 trading days) | Excludes: `MSBT`
 
 ## Execution Plan
 - **archetype:** Protective Trim
 - **action:** REDUCE_BTC_TACTICAL
-- **entry_zone:** Spot market / tight limit near $44,695.5
+- **entry_zone:** Spot market / tight limit near $44,948.6
 - **invalidation:** Reclaim above $55,134.0 on 1D UTC close
 - **size_note:** Per pre-written protective trim rules (exempt from Layer G blackout)
