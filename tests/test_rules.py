@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import datetime
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from btc_gate.config import DEFAULT_CONFIG
 from btc_gate.gate import evaluate_gate
+from btc_gate.store import _write_pack_files
 
 
 def _make_closed_1d(n: int = 220, base_price: float = 60000.0) -> list[dict]:
@@ -153,6 +157,37 @@ class GateInvariantTests(unittest.TestCase):
         res = evaluate_gate(snap, self.cal_clear, self.cfg)
         self.assertEqual(res["verdict"], "WATCH")
         self.assertTrue(res["layer_a"]["band_status"].startswith("ABOVE_RESISTANCE_LIVE"))
+
+    def test_pure_data_feed_exports(self) -> None:
+        bars_1d = _make_closed_1d()
+        snap = {
+            "btc_1d": {"source": "TEST", "fetched_utc": "2026-11-07T01:00:00Z", "live_price": 60000.0, "closed_bars": bars_1d},
+            "btc_4h": {"closed_bars": _make_closed_4h()},
+            "dxy": {"status": "OK", "direction": "RISING", "date": "2026-11-06", "value": 104.5, "chg_5d_pct": 0.5, "chg_20d_pct": 1.2},
+            "dfii10": {"status": "OK", "source": "FRED API", "direction": "RISING", "date": "2026-11-05", "value": 2.8, "chg_5d_pp": 0.05, "chg_20d_pp": 0.1},
+            "etf_flows": {"status": "DATA_GAP", "error": "missing"},
+        }
+        res = evaluate_gate(snap, self.cal_clear, self.cfg)
+        res["report_number"] = 1
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write_pack_files(res, root)
+            mj = json.loads((root / "metrics.json").read_text(encoding="utf-8"))
+            dm = (root / "data.md").read_text(encoding="utf-8")
+
+        self.assertEqual(mj["schema_version"], "1.0")
+        self.assertEqual(mj["source"], "BTC-GATE-Protocol")
+        for key in ("market", "structure", "macro", "calendar", "economics"):
+            self.assertIn(key, mj)
+        for forbidden in ("verdict", "plan", "reason", "layer_g", "layer_a", "layer_t", "layer_e"):
+            self.assertNotIn(forbidden, mj)
+        self.assertNotIn("direction", mj["macro"]["dxy"])
+        self.assertNotIn("direction", mj["macro"]["dfii10"])
+        self.assertNotIn("direction", mj["macro"]["etf_flows"])
+
+        self.assertTrue(dm.startswith("# DATA PACK 1 ·"))
+        for banned in ("## Verdict", "## Execution Plan", "SPEC_v1.2", "GATE Protocol v1.2"):
+            self.assertNotIn(banned, dm)
 
 
 if __name__ == "__main__":

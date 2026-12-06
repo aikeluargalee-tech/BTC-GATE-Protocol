@@ -187,8 +187,193 @@ def _write_journal_md(rows: list[tuple[Any, ...]], path: Path) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _build_pure_metrics(result: dict[str, Any]) -> dict[str, Any]:
+    """Extract strictly prompt-free, verdict-free raw metrics from a GATE result dict."""
+    dt_utc = datetime.datetime.fromisoformat(result["evaluated_utc"].replace("Z", "+00:00"))
+    dt_sgt = dt_utc + datetime.timedelta(hours=8)
+    gaps = list((result.get("layer_e") or {}).get("data_gaps") or [])
+    a = result.get("anchors") or {}
+    la = result.get("layer_a") or {}
+    lt = result.get("layer_t") or {}
+    le = result.get("layer_e") or {}
+    lg = result.get("layer_g") or {}
+    dxy = le.get("dxy") or {}
+    dfii10 = le.get("dfii10") or {}
+    etf = le.get("etf_flows") or {}
+
+    return {
+        "schema_version": "1.0",
+        "source": "BTC-GATE-Protocol",
+        "protocol_version": result.get("protocol_version"),
+        "pack_no": int(result.get("report_number") or 1),
+        "built": f"{dt_utc:%Y-%m-%d %H:%M:%S} UTC / {dt_sgt:%Y-%m-%d %H:%M:%S} SGT",
+        "built_ts": int(dt_utc.timestamp()),
+        "evaluated_utc": result.get("evaluated_utc"),
+        "complete": not bool(gaps),
+        "gaps": gaps,
+        "market": {
+            "instrument": "BTC-USDT SPOT",
+            "exchange": result.get("source"),
+            "live_price": result.get("live_price"),
+            "last_closed_1d": result.get("last_closed_1d"),
+        },
+        "structure": {
+            "atr14": result.get("atr14"),
+            "atr_quarter": la.get("atr_quarter"),
+            "touch_tolerance_pct": la.get("touch_tolerance_pct"),
+            "ema21": lt.get("ema21"),
+            "sma200": lt.get("sma200"),
+            "pct_vs_ema21": lt.get("pct_vs_ema21"),
+            "pct_vs_sma200": lt.get("pct_vs_sma200"),
+            "anchors": {
+                "resistance": a.get("resistance"),
+                "support": a.get("support"),
+                "invalidation": a.get("invalidation"),
+                "swing_highs": list(a.get("swing_highs") or []),
+                "swing_lows": list(a.get("swing_lows") or []),
+            },
+        },
+        "macro": {
+            "dxy": {
+                "status": dxy.get("status", "DATA_GAP"),
+                "source": dxy.get("source", "Yahoo DX-Y.NYB") if dxy.get("status") == "OK" else None,
+                "date": dxy.get("date"),
+                "value": dxy.get("value"),
+                "chg_5d_pct": dxy.get("chg_5d_pct"),
+                "chg_20d_pct": dxy.get("chg_20d_pct"),
+                "error": dxy.get("error"),
+            },
+            "dfii10": {
+                "status": dfii10.get("status", "DATA_GAP"),
+                "source": dfii10.get("source"),
+                "date": dfii10.get("date"),
+                "value": dfii10.get("value"),
+                "chg_5d_pp": dfii10.get("chg_5d_pp"),
+                "chg_20d_pp": dfii10.get("chg_20d_pp"),
+                "error": dfii10.get("error"),
+            },
+            "etf_flows": {
+                "status": etf.get("status", "DATA_GAP"),
+                "source": etf.get("source"),
+                "netflow_20d_usd_m": etf.get("netflow_20d_usd_m"),
+                "window_20d_start": etf.get("window_20d_start"),
+                "window_20d_end": etf.get("window_20d_end"),
+                "trading_days_20d": etf.get("trading_days_20d"),
+                "excludes": etf.get("excludes"),
+                "as_of_ts": etf.get("as_of_ts"),
+                "error": etf.get("error"),
+            },
+        },
+        "calendar": {
+            "active_events": list(lg.get("active_events") or []),
+        },
+        "economics": dict(result.get("economics") or {}),
+    }
+
+
+def _build_pure_data_md(metrics: dict[str, Any]) -> str:
+    """Format strictly prompt-free, verdict-free markdown brief matching metrics.json."""
+    mkt = metrics["market"]
+    st = metrics["structure"]
+    mac = metrics["macro"]
+    cal = metrics["calendar"]["active_events"]
+    bar = mkt.get("last_closed_1d") or {}
+    a = st.get("anchors") or {}
+    status_tag = "COMPLETE" if metrics["complete"] else "PARTIAL"
+
+    def _fnum(v: Any, dp: int = 2, prefix: str = "", suffix: str = "", signed: bool = False) -> str:
+        if v is None:
+            return "UNAVAILABLE"
+        fmt = f"{{:{'+' if signed else ''},.{dp}f}}"
+        return f"{prefix}{fmt.format(float(v))}{suffix}"
+
+    res = a.get("resistance")
+    sup = a.get("support")
+    inv = a.get("invalidation")
+    res_s = f"${res['price']:,.1f} ({res['date']}, OBSERVED)" if res else "UNAVAILABLE"
+    sup_s = f"${sup['price']:,.1f} ({sup['date']}, OBSERVED)" if sup else "BELOW_ALL_OBSERVED_LOWS"
+    inv_s = f"${inv['price']:,.1f} ({inv['date']}, OBSERVED)" if inv else "UNAVAILABLE"
+    sh_s = " · ".join(f"${p['price']:,.1f} ({p['date']})" for p in (a.get("swing_highs") or [])[-4:]) or "none"
+    sl_s = " · ".join(f"${p['price']:,.1f} ({p['date']})" for p in (a.get("swing_lows") or [])[-4:]) or "none"
+
+    dxy = mac["dxy"]
+    dxy_s = (
+        f"{dxy['value']} ({_fnum(dxy['chg_5d_pct'], 2, suffix='%', signed=True)} 5d, "
+        f"{_fnum(dxy['chg_20d_pct'], 2, suffix='%', signed=True)} 20d · {dxy['source']} · as of {dxy['date']})"
+        if dxy["status"] == "OK"
+        else f"UNAVAILABLE — {dxy.get('error') or 'missing'}"
+    )
+    ry = mac["dfii10"]
+    ry_s = (
+        f"{ry['value']}% ({_fnum(ry['chg_5d_pp'], 2, suffix='pp', signed=True)} 5d, "
+        f"{_fnum(ry['chg_20d_pp'], 2, suffix='pp', signed=True)} 20d · {ry.get('source') or 'FRED'} · as of {ry['date']})"
+        if ry["status"] == "OK"
+        else f"UNAVAILABLE — {ry.get('error') or 'missing'}"
+    )
+    etf = mac["etf_flows"]
+    if etf["status"] == "OK":
+        ex_s = f" · excludes {','.join(str(x) for x in etf['excludes'])}" if etf.get("excludes") else ""
+        etf_s = (
+            f"{_fnum(etf['netflow_20d_usd_m'], 1, suffix='M USD', signed=True)} "
+            f"({etf.get('trading_days_20d') or '?'} trading days: {etf.get('window_20d_start') or '?'} to "
+            f"{etf.get('window_20d_end') or '?'} · {etf.get('source')}{ex_s})"
+        )
+    else:
+        etf_s = f"UNAVAILABLE — {etf.get('error') or 'missing'}"
+
+    lines = [
+        f"# DATA PACK {metrics['pack_no']} · built {metrics['built']} · BTC-GATE-Protocol v{metrics['protocol_version']} · {status_tag}",
+        "",
+        "## 1 MARKET & CLOSED 1D BAR",
+        f"- Exchange / Pair: {mkt['exchange']} BTC-USDT SPOT · live price: {_fnum(mkt['live_price'], 1, prefix='$')}",
+        (
+            f"- Last closed 1D UTC bar ({bar.get('date', 'unstamped')}): O {_fnum(bar.get('open'), 1, prefix='$')} · "
+            f"H {_fnum(bar.get('high'), 1, prefix='$')} · L {_fnum(bar.get('low'), 1, prefix='$')} · "
+            f"C {_fnum(bar.get('close'), 1, prefix='$')} · Vol {_fnum(bar.get('volume'), 2, suffix=' BTC')}"
+        ),
+        (
+            f"- ATR14 (1D): {_fnum(st['atr14'], 2, prefix='$')} (0.25x = {_fnum(st['atr_quarter'], 2, prefix='$')}) · "
+            f"EMA21: {_fnum(st['ema21'], 2, prefix='$')} ({_fnum(st['pct_vs_ema21'], 2, suffix='%', signed=True)}) · "
+            f"SMA200: {_fnum(st['sma200'], 2, prefix='$')} ({_fnum(st['pct_vs_sma200'], 2, suffix='%', signed=True)})"
+        ),
+        "",
+        "## 2 OBSERVED 1D SWING ANCHORS",
+        f"- Resistance: {res_s}",
+        f"- Support: {sup_s}",
+        f"- Invalidation: {inv_s}",
+        f"- Recent 1D swing highs: {sh_s}",
+        f"- Recent 1D swing lows: {sl_s}",
+        "",
+        "## 3 MACRO INPUTS",
+        f"- DXY: {dxy_s}",
+        f"- US 10Y Real Yield (DFII10): {ry_s}",
+        f"- US Spot BTC ETF 20D Netflow: {etf_s}",
+        "",
+        "## 4 UPCOMING CALENDAR EVENTS",
+    ]
+    if cal:
+        for ev in cal:
+            lines.append(f"- Tier {ev.get('tier')}: {ev.get('name')} ({ev.get('timestamp_utc')}, +{ev.get('hours_to_event')}h)")
+    else:
+        lines.append("- None in active window")
+
+    gaps_s = ", ".join(metrics["gaps"]) if metrics["gaps"] else "None"
+    lines.extend([
+        "",
+        "## 5 GAPS & CONVENTIONS",
+        "- Closed-bar convention: all anchors, ATR14, EMA21, and SMA200 use closed 1D UTC bars only.",
+        f"- Declared data gaps: {gaps_s}",
+        "- Scope: prompt-free and verdict-free raw metrics only (no rule verdicts or protocol prompt attached).",
+        "",
+    ])
+    return "\n".join(lines)
+
+
 def _write_pack_files(result: dict[str, Any], root: Path) -> None:
     (root / "pack.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    pure_metrics = _build_pure_metrics(result)
+    (root / "metrics.json").write_text(json.dumps(pure_metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (root / "data.md").write_text(_build_pure_data_md(pure_metrics), encoding="utf-8")
 
     a = result["anchors"]
     res_s = f"${a['resistance']['price']:,.1f} ({a['resistance']['date']}, OBSERVED)" if a["resistance"] else "N/A"
