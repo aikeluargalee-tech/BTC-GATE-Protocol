@@ -290,24 +290,32 @@ def _build_pure_data_md(metrics: dict[str, Any]) -> str:
     res = a.get("resistance")
     sup = a.get("support")
     inv = a.get("invalidation")
-    res_s = f"${res['price']:,.1f} ({res['date']}, OBSERVED)" if res else "UNAVAILABLE"
-    sup_s = f"${sup['price']:,.1f} ({sup['date']}, OBSERVED)" if sup else "BELOW_ALL_OBSERVED_LOWS"
-    inv_s = f"${inv['price']:,.1f} ({inv['date']}, OBSERVED)" if inv else "UNAVAILABLE"
-    sh_s = " · ".join(f"${p['price']:,.1f} ({p['date']})" for p in (a.get("swing_highs") or [])[-4:]) or "none"
-    sl_s = " · ".join(f"${p['price']:,.1f} ({p['date']})" for p in (a.get("swing_lows") or [])[-4:]) or "none"
+    res_s = f"${res['price']:,.1f} ({res.get('date') or 'unstamped'}, OBSERVED)" if res else "UNAVAILABLE"
+    sup_s = f"${sup['price']:,.1f} ({sup.get('date') or 'unstamped'}, OBSERVED)" if sup else "BELOW_ALL_OBSERVED_LOWS"
+    inv_s = f"${inv['price']:,.1f} ({inv.get('date') or 'unstamped'}, OBSERVED)" if inv else "UNAVAILABLE"
+    sh_s = " · ".join(
+        f"${p['price']:,.1f}" + (f" ({p['date']})" if p.get("date") else "")
+        for p in (a.get("swing_highs") or [])[-4:]
+        if p.get("price") is not None
+    ) or "none"
+    sl_s = " · ".join(
+        f"${p['price']:,.1f}" + (f" ({p['date']})" if p.get("date") else "")
+        for p in (a.get("swing_lows") or [])[-4:]
+        if p.get("price") is not None
+    ) or "none"
 
     dxy = mac["dxy"]
     dxy_s = (
-        f"{dxy['value']} ({_fnum(dxy['chg_5d_pct'], 2, suffix='%', signed=True)} 5d, "
-        f"{_fnum(dxy['chg_20d_pct'], 2, suffix='%', signed=True)} 20d · {dxy['source']} · as of {dxy['date']})"
-        if dxy["status"] == "OK"
+        f"{dxy['value']} ({_fnum(dxy.get('chg_5d_pct'), 2, suffix='%', signed=True)} 5d, "
+        f"{_fnum(dxy.get('chg_20d_pct'), 2, suffix='%', signed=True)} 20d · {dxy.get('source') or 'Yahoo'} · as of {dxy.get('date') or 'unstamped'})"
+        if dxy.get("status") == "OK"
         else f"UNAVAILABLE — {dxy.get('error') or 'missing'}"
     )
     ry = mac["dfii10"]
     ry_s = (
-        f"{ry['value']}% ({_fnum(ry['chg_5d_pp'], 2, suffix='pp', signed=True)} 5d, "
-        f"{_fnum(ry['chg_20d_pp'], 2, suffix='pp', signed=True)} 20d · {ry.get('source') or 'FRED'} · as of {ry['date']})"
-        if ry["status"] == "OK"
+        f"{ry['value']}% ({_fnum(ry.get('chg_5d_pp'), 2, suffix='pp', signed=True)} 5d, "
+        f"{_fnum(ry.get('chg_20d_pp'), 2, suffix='pp', signed=True)} 20d · {ry.get('source') or 'FRED'} · as of {ry.get('date') or 'unstamped'})"
+        if ry.get("status") == "OK"
         else f"UNAVAILABLE — {ry.get('error') or 'missing'}"
     )
     etf = mac["etf_flows"]
