@@ -113,11 +113,11 @@ States:
 
 ---
 
-# PACK 11 · built 2026-12-06 01:27:11 UTC / 2026-12-06 09:27:11 SGT · gate v1.2 · COMPLETE
+# PACK 12 · built 2026-12-06 07:30:25 UTC / 2026-12-06 15:30:25 SGT · gate v1.2 · COMPLETE
 
 ## GATE Protocol v1.2 — Daily Status Pack
-- **Evaluated (UTC):** `2026-12-06T01:27:11Z`
-- **Instrument:** `OKX BTC-USDT SPOT` | **Live Price:** `$43,529.1`
+- **Evaluated (UTC):** `2026-12-06T07:30:25Z`
+- **Instrument:** `OKX BTC-USDT SPOT` | **Live Price:** `$43,723.1`
 - **Latest Closed 1D:** `2026-12-05` Close `$43,078.9` | **ATR14:** `$3,923.3` (0.25x = `$980.8`)
 
 ## Verdict: **PROTECTIVE_TRIM**
@@ -135,6 +135,6 @@ States:
 ## Execution Plan
 - **archetype:** Protective Trim
 - **action:** REDUCE_BTC_TACTICAL
-- **entry_zone:** Spot market / tight limit near $43,529.1
+- **entry_zone:** Spot market / tight limit near $43,723.1
 - **invalidation:** Reclaim above $55,134.0 on 1D UTC close
 - **size_note:** Per pre-written protective trim rules (exempt from Layer G blackout)

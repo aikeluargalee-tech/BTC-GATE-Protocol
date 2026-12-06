@@ -1,8 +1,8 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-06T01:27:11Z",
+  "evaluated_utc": "2026-12-06T07:30:25Z",
   "source": "OKX",
-  "live_price": 43529.1,
+  "live_price": 43723.1,
   "last_closed_1d": {
     "ts_utc": "2026-12-05T00:00:00Z",
     "date": "2026-12-05",
@@ -153,7 +153,7 @@
   "plan": {
     "archetype": "Protective Trim",
     "action": "REDUCE_BTC_TACTICAL",
-    "entry_zone": "Spot market / tight limit near $43,529.1",
+    "entry_zone": "Spot market / tight limit near $43,723.1",
     "invalidation": "Reclaim above $55,134.0 on 1D UTC close",
     "size_note": "Per pre-written protective trim rules (exempt from Layer G blackout)"
   },
@@ -161,5 +161,5 @@
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 11
+  "report_number": 12
 }
