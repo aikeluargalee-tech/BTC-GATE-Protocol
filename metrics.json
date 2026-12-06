@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "source": "BTC-GATE-Protocol",
+  "protocol_version": "1.2",
+  "pack_no": 11,
+  "built": "2026-12-06 01:27:11 UTC / 2026-12-06 09:27:11 SGT",
+  "built_ts": 1796520431,
+  "evaluated_utc": "2026-12-06T01:27:11Z",
+  "complete": true,
+  "gaps": [],
+  "market": {
+    "instrument": "BTC-USDT SPOT",
+    "exchange": "OKX",
+    "live_price": 43529.1,
+    "last_closed_1d": {
+      "ts_utc": "2026-12-05T00:00:00Z",
+      "date": "2026-12-05",
+      "open_ms": 1796428800000,
+      "closed": true,
+      "open": 45489.2,
+      "high": 45914.3,
+      "low": 40787.1,
+      "close": 43078.9,
+      "volume": 42401.81073014
+    }
+  },
+  "structure": {
+    "atr14": 3923.26,
+    "atr_quarter": 980.81,
+    "touch_tolerance_pct": 0.5,
+    "ema21": 59027.65,
+    "sma200": 70918.84,
+    "pct_vs_ema21": -27.02,
+    "pct_vs_sma200": -39.26,
+    "anchors": {
+      "resistance": {
+        "date": "2026-12-01",
+        "price": 61500.0,
+        "tag": "OBSERVED"
+      },
+      "support": null,
+      "invalidation": {
+        "date": "2026-11-21",
+        "price": 55134.0,
+        "tag": "OBSERVED"
+      },
+      "swing_highs": [
+        {
+          "date": "2026-10-21",
+          "price": 84899.6,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-10-29",
+          "price": 81970.4,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-11-04",
+          "price": 81200.0,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-11-23",
+          "price": 64600.0,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-11-27",
+          "price": 62234.3,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-12-01",
+          "price": 61500.0,
+          "tag": "OBSERVED"
+        }
+      ],
+      "swing_lows": [
+        {
+          "date": "2026-10-15",
+          "price": 79775.1,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-10-24",
+          "price": 79220.1,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-10-30",
+          "price": 76265.2,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-11-15",
+          "price": 62000.0,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-11-21",
+          "price": 55134.0,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-11-25",
+          "price": 57300.0,
+          "tag": "OBSERVED"
+        }
+      ]
+    }
+  },
+  "macro": {
+    "dxy": {
+      "status": "OK",
+      "source": "Yahoo Finance (DX-Y.NYB)",
+      "date": "2026-12-04",
+      "value": 104.9,
+      "chg_5d_pct": 0.86,
+      "chg_20d_pct": 3.3,
+      "error": null
+    },
+    "dfii10": {
+      "status": "OK",
+      "source": "FRED API (DFII10)",
+      "date": "2026-12-03",
+      "value": 2.95,
+      "chg_5d_pp": 0.22,
+      "chg_20d_pp": 0.3,
+      "error": null
+    },
+    "etf_flows": {
+      "status": "OK",
+      "source": "BTC-AI-Navigator metrics.json (cmc)",
+      "netflow_20d_usd_m": -6044.92,
+      "window_20d_start": "2026-11-06",
+      "window_20d_end": "2026-12-04",
+      "trading_days_20d": 20,
+      "excludes": [
+        "MSBT"
+      ],
+      "as_of_ts": 1796342400,
+      "error": null
+    }
+  },
+  "calendar": {
+    "active_events": []
+  },
+  "economics": {
+    "round_trip_cost_pct": 0.3,
+    "min_target_pct": 0.45
+  }
+}
