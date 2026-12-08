@@ -6,6 +6,7 @@
 
 | Date (UTC) | Closed 1D | Live | Anchors (Res / Sup / Inv) | Band | G / T / E | Verdict | Plan / Alerts | 2-Week Outcome |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-08 | `2026-12-07` `$47,425.9` | `$47,492.6` | N/A | INVALIDATION_BROKEN (< 55,134.0) | `EVENT_WINDOW/BEAR/HOSTILE_PARTIAL` | **PROTECTIVE_TRIM** | Protective Trim: Spot market / tight limit near $47,492.6 | TBD (review 2026-12-22) |
 | 2026-12-07 | `2026-12-06` `$46,428.5` | `$48,135.8` | N/A | INVALIDATION_BROKEN (< 55,134.0) | `CLEAR/BEAR/ALL_HOSTILE` | **PROTECTIVE_TRIM** | Protective Trim: Spot market / tight limit near $48,135.8 | TBD (review 2026-12-21) |
 | 2026-12-06 | `2026-12-05` `$43,078.9` | `$43,723.1` | N/A | INVALIDATION_BROKEN (< 55,134.0) | `CLEAR/BEAR/ALL_HOSTILE` | **PROTECTIVE_TRIM** | Protective Trim: Spot market / tight limit near $43,723.1 | TBD (review 2026-12-20) |
 | 2026-12-05 | `2026-12-04` `$45,492.2` | `$42,297.9` | N/A | INVALIDATION_BROKEN (< 55,134.0) | `CLEAR/BEAR/ALL_HOSTILE` | **PROTECTIVE_TRIM** | Protective Trim: Spot market / tight limit near $42,297.9 | TBD (review 2026-12-19) |

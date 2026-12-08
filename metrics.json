@@ -2,36 +2,36 @@
   "schema_version": "1.0",
   "source": "BTC-GATE-Protocol",
   "protocol_version": "1.2",
-  "pack_no": 13,
-  "built": "2026-12-07 08:08:04 UTC / 2026-12-07 16:08:04 SGT",
-  "built_ts": 1796630884,
-  "evaluated_utc": "2026-12-07T08:08:04Z",
+  "pack_no": 14,
+  "built": "2026-12-08 10:55:20 UTC / 2026-12-08 18:55:20 SGT",
+  "built_ts": 1796727320,
+  "evaluated_utc": "2026-12-08T10:55:20Z",
   "complete": true,
   "gaps": [],
   "market": {
     "instrument": "BTC-USDT SPOT",
     "exchange": "OKX",
-    "live_price": 48135.8,
+    "live_price": 47492.6,
     "last_closed_1d": {
-      "ts_utc": "2026-12-06T00:00:00Z",
-      "date": "2026-12-06",
-      "open_ms": 1796515200000,
+      "ts_utc": "2026-12-07T00:00:00Z",
+      "date": "2026-12-07",
+      "open_ms": 1796601600000,
       "closed": true,
-      "open": 43075.9,
-      "high": 47312.4,
-      "low": 42938.7,
-      "close": 46428.5,
-      "volume": 20302.50779128
+      "open": 46427.7,
+      "high": 48764.0,
+      "low": 45876.5,
+      "close": 47425.9,
+      "volume": 22214.34333955
     }
   },
   "structure": {
-    "atr14": 3955.43,
-    "atr_quarter": 988.86,
+    "atr14": 3879.15,
+    "atr_quarter": 969.79,
     "touch_tolerance_pct": 0.5,
-    "ema21": 57882.27,
-    "sma200": 70763.23,
-    "pct_vs_ema21": -19.79,
-    "pct_vs_sma200": -34.39,
+    "ema21": 56931.69,
+    "sma200": 70612.26,
+    "pct_vs_ema21": -16.7,
+    "pct_vs_sma200": -32.84,
     "anchors": {
       "resistance": {
         "date": "2026-12-01",
@@ -114,37 +114,44 @@
     "dxy": {
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
-      "date": "2026-12-07",
-      "value": 104.929,
-      "chg_5d_pct": 0.52,
-      "chg_20d_pct": 2.57,
+      "date": "2026-12-08",
+      "value": 104.783,
+      "chg_5d_pct": 0.06,
+      "chg_20d_pct": 3.08,
       "error": null
     },
     "dfii10": {
       "status": "OK",
       "source": "FRED API (DFII10)",
-      "date": "2026-12-03",
-      "value": 2.95,
-      "chg_5d_pp": 0.22,
-      "chg_20d_pp": 0.3,
+      "date": "2026-12-04",
+      "value": 2.9,
+      "chg_5d_pp": 0.11,
+      "chg_20d_pp": 0.26,
       "error": null
     },
     "etf_flows": {
       "status": "OK",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
-      "netflow_20d_usd_m": -6044.92,
-      "window_20d_start": "2026-11-06",
-      "window_20d_end": "2026-12-04",
+      "netflow_20d_usd_m": -5378.44,
+      "window_20d_start": "2026-11-09",
+      "window_20d_end": "2026-12-07",
       "trading_days_20d": 20,
       "excludes": [
         "MSBT"
       ],
-      "as_of_ts": 1796342400,
+      "as_of_ts": 1796601600,
       "error": null
     }
   },
   "calendar": {
-    "active_events": []
+    "active_events": [
+      {
+        "name": "FOMC Rate Decision & SEP",
+        "tier": 1,
+        "timestamp_utc": "2026-12-09T19:00:00Z",
+        "hours_to_event": 32.1
+      }
+    ]
   },
   "economics": {
     "round_trip_cost_pct": 0.3,

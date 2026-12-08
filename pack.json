@@ -1,20 +1,20 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-07T08:08:04Z",
+  "evaluated_utc": "2026-12-08T10:55:20Z",
   "source": "OKX",
-  "live_price": 48135.8,
+  "live_price": 47492.6,
   "last_closed_1d": {
-    "ts_utc": "2026-12-06T00:00:00Z",
-    "date": "2026-12-06",
-    "open_ms": 1796515200000,
+    "ts_utc": "2026-12-07T00:00:00Z",
+    "date": "2026-12-07",
+    "open_ms": 1796601600000,
     "closed": true,
-    "open": 43075.9,
-    "high": 47312.4,
-    "low": 42938.7,
-    "close": 46428.5,
-    "volume": 20302.50779128
+    "open": 46427.7,
+    "high": 48764.0,
+    "low": 45876.5,
+    "close": 47425.9,
+    "volume": 22214.34333955
   },
-  "atr14": 3955.43,
+  "atr14": 3879.15,
   "anchors": {
     "resistance": {
       "date": "2026-12-01",
@@ -93,67 +93,74 @@
     ]
   },
   "layer_g": {
-    "status": "CLEAR",
-    "tier": "NONE",
-    "reason": "No qualifying Tier-1/Tier-2 event in window",
-    "active_events": [],
-    "size_multiplier": 1.0
+    "status": "EVENT_WINDOW",
+    "tier": "TIER_1",
+    "reason": "FOMC Rate Decision & SEP (Tier 1, +32.1h) \u2014 stand down until post-event 1D UTC close",
+    "active_events": [
+      {
+        "name": "FOMC Rate Decision & SEP",
+        "tier": 1,
+        "timestamp_utc": "2026-12-09T19:00:00Z",
+        "hours_to_event": 32.1
+      }
+    ],
+    "size_multiplier": 0.0
   },
   "layer_a": {
     "band_status": "INVALIDATION_BROKEN (< 55,134.0)",
     "protective_trim_triggered": true,
     "touch_tolerance_pct": 0.5,
-    "atr_quarter": 988.86
+    "atr_quarter": 969.79
   },
   "layer_t": {
     "state": "BEAR",
     "note": "Price below 1D EMA21 & SMA200 with descending swings",
-    "ema21": 57882.27,
-    "sma200": 70763.23,
-    "pct_vs_ema21": -19.79,
-    "pct_vs_sma200": -34.39
+    "ema21": 56931.69,
+    "sma200": 70612.26,
+    "pct_vs_ema21": -16.7,
+    "pct_vs_sma200": -32.84
   },
   "layer_e": {
-    "state": "ALL_HOSTILE",
+    "state": "HOSTILE_PARTIAL",
     "data_gaps": [],
     "dxy": {
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
-      "date": "2026-12-07",
-      "value": 104.929,
-      "chg_5d_pct": 0.52,
-      "chg_20d_pct": 2.57,
-      "direction": "RISING"
+      "date": "2026-12-08",
+      "value": 104.783,
+      "chg_5d_pct": 0.06,
+      "chg_20d_pct": 3.08,
+      "direction": "FLAT"
     },
     "dfii10": {
       "status": "OK",
       "source": "FRED API (DFII10)",
-      "date": "2026-12-03",
-      "value": 2.95,
-      "chg_5d_pp": 0.22,
-      "chg_20d_pp": 0.3,
+      "date": "2026-12-04",
+      "value": 2.9,
+      "chg_5d_pp": 0.11,
+      "chg_20d_pp": 0.26,
       "direction": "RISING"
     },
     "etf_flows": {
       "status": "OK",
-      "netflow_20d_usd_m": -6044.92,
+      "netflow_20d_usd_m": -5378.44,
       "direction": "OUTFLOWS",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
-      "window_20d_start": "2026-11-06",
-      "window_20d_end": "2026-12-04",
+      "window_20d_start": "2026-11-09",
+      "window_20d_end": "2026-12-07",
       "trading_days_20d": 20,
       "excludes": [
         "MSBT"
       ],
-      "as_of_ts": 1796342400
+      "as_of_ts": 1796601600
     }
   },
   "verdict": "PROTECTIVE_TRIM",
-  "reason": "Closed 1D bar (2026-12-06) closed at $46,428.5 below invalidation $55,134.0 (exempt from Layer G)",
+  "reason": "Closed 1D bar (2026-12-07) closed at $47,425.9 below invalidation $55,134.0 (exempt from Layer G)",
   "plan": {
     "archetype": "Protective Trim",
     "action": "REDUCE_BTC_TACTICAL",
-    "entry_zone": "Spot market / tight limit near $48,135.8",
+    "entry_zone": "Spot market / tight limit near $47,492.6",
     "invalidation": "Reclaim above $55,134.0 on 1D UTC close",
     "size_note": "Per pre-written protective trim rules (exempt from Layer G blackout)"
   },
@@ -161,5 +168,5 @@
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 13
+  "report_number": 14
 }
