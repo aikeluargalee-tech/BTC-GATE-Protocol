@@ -1,18 +1,18 @@
-# PACK 16 · built 2026-12-10 14:28:15 UTC / 2026-12-10 22:28:15 SGT · gate v1.2 · COMPLETE
+# PACK 17 · built 2026-12-11 15:04:50 UTC / 2026-12-11 23:04:50 SGT · gate v1.2 · COMPLETE
 
 ## GATE Protocol v1.2 — Daily Status Pack
-- **Evaluated (UTC):** `2026-12-10T14:28:15Z`
-- **Instrument:** `OKX BTC-USDT SPOT` | **Live Price:** `$48,340.1`
-- **Latest Closed 1D:** `2026-12-09` Close `$50,435.5` | **ATR14:** `$3,780.2` (0.25x = `$945.0`)
+- **Evaluated (UTC):** `2026-12-11T15:04:50Z`
+- **Instrument:** `OKX BTC-USDT SPOT` | **Live Price:** `$45,847.3`
+- **Latest Closed 1D:** `2026-12-10` Close `$46,920.3` | **ATR14:** `$3,778.0` (0.25x = `$944.5`)
 
 ## Verdict: **WAIT**
-> Gatekeeper (TIER_1): US CPI (Nov 2026) (Tier 1, -1.0h) — stand down until post-event 1D UTC close
+> Mid-range between OBSERVED Anchors; alerts set
 
 ## Layers (`G → A → T → E`)
-- **G (Gatekeeper):** `EVENT_WINDOW` (TIER_1) — US CPI (Nov 2026) (Tier 1, -1.0h) — stand down until post-event 1D UTC close
+- **G (Gatekeeper):** `CLEAR` (NONE) — No qualifying Tier-1/Tier-2 event in window
 - **A (Anchors):** `MID_RANGE` | Protective Trim: `NOT_TRIGGERED` | Tol: `±0.50%` | Res: $61,500.0 (2026-12-01, OBSERVED) | Sup: BELOW_ALL_OBSERVED_LOWS | Inv: $40,787.1 (2026-12-05, OBSERVED)
-- **T (Trend):** `BEAR` (`$81,200 -> $64,600 -> $62,234 -> $61,500`) — `EMA21` `$55,547.6` (-9.20%) | `SMA200` `$70,339.6` (-28.30%)
+- **T (Trend):** `BEAR` (`$81,200 -> $64,600 -> $62,234 -> $61,500`) — `EMA21` `$54,763.3` (-14.32%) | `SMA200` `$70,188.9` (-33.15%)
 - **E (Economy):** `MIXED` | Data Gaps: `None`
-- **DXY:** `105.097` (+0.05% 5d, +2.13% 20d) | Dir: `FLAT` | Source: `Yahoo Finance (DX-Y.NYB)` | Date: `2026-12-10`
-- **10Y Real Yield:** `2.88%` (+0.00pp 5d, +0.25pp 20d) | Dir: `FLAT` | Source: `FRED API (DFII10)` | Date: `2026-12-08`
-- **ETF 20D:** `-4,447.6M USD` | Dir: `OUTFLOWS` | Source: `BTC-AI-Navigator metrics.json (cmc)` | Window: `2026-11-11`..`2026-12-09` (20 trading days) | Excludes: `MSBT`
+- **DXY:** `105.439` (+0.51% 5d, +2.20% 20d) | Dir: `RISING` | Source: `Yahoo Finance (DX-Y.NYB)` | Date: `2026-12-11`
+- **10Y Real Yield:** `2.81%` (-0.10pp 5d, +0.15pp 20d) | Dir: `FALLING` | Source: `FRED API (DFII10)` | Date: `2026-12-09`
+- **ETF 20D:** `-4,172.1M USD` | Dir: `OUTFLOWS` | Source: `BTC-AI-Navigator metrics.json (cmc)` | Window: `2026-11-12`..`2026-12-10` (20 trading days) | Excludes: `MSBT`
