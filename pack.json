@@ -1,20 +1,20 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-11T15:04:50Z",
+  "evaluated_utc": "2026-12-12T14:47:19Z",
   "source": "OKX",
-  "live_price": 45847.3,
+  "live_price": 48095.2,
   "last_closed_1d": {
-    "ts_utc": "2026-12-10T00:00:00Z",
-    "date": "2026-12-10",
-    "open_ms": 1796860800000,
+    "ts_utc": "2026-12-11T00:00:00Z",
+    "date": "2026-12-11",
+    "open_ms": 1796947200000,
     "closed": true,
-    "open": 50432.0,
-    "high": 50435.8,
-    "low": 46686.0,
-    "close": 46920.3,
-    "volume": 12918.10241498
+    "open": 46923.7,
+    "high": 47472.8,
+    "low": 45650.0,
+    "close": 46966.4,
+    "volume": 10477.59521546
   },
-  "atr14": 3778.01,
+  "atr14": 3638.36,
   "anchors": {
     "resistance": {
       "date": "2026-12-01",
@@ -103,15 +103,15 @@
     "band_status": "MID_RANGE",
     "protective_trim_triggered": false,
     "touch_tolerance_pct": 0.5,
-    "atr_quarter": 944.5
+    "atr_quarter": 909.59
   },
   "layer_t": {
     "state": "BEAR",
     "note": "Price below 1D EMA21 & SMA200 with descending swings",
-    "ema21": 54763.27,
-    "sma200": 70188.88,
-    "pct_vs_ema21": -14.32,
-    "pct_vs_sma200": -33.15
+    "ema21": 54054.46,
+    "sma200": 70037.08,
+    "pct_vs_ema21": -13.11,
+    "pct_vs_sma200": -32.94
   },
   "layer_e": {
     "state": "MIXED",
@@ -120,32 +120,32 @@
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
       "date": "2026-12-11",
-      "value": 105.439,
-      "chg_5d_pct": 0.51,
-      "chg_20d_pct": 2.2,
+      "value": 105.51,
+      "chg_5d_pct": 0.58,
+      "chg_20d_pct": 2.27,
       "direction": "RISING"
     },
     "dfii10": {
       "status": "OK",
       "source": "FRED API (DFII10)",
-      "date": "2026-12-09",
-      "value": 2.81,
-      "chg_5d_pp": -0.1,
-      "chg_20d_pp": 0.15,
+      "date": "2026-12-10",
+      "value": 2.8,
+      "chg_5d_pp": -0.15,
+      "chg_20d_pp": 0.02,
       "direction": "FALLING"
     },
     "etf_flows": {
       "status": "OK",
-      "netflow_20d_usd_m": -4172.11,
+      "netflow_20d_usd_m": -4318.09,
       "direction": "OUTFLOWS",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
-      "window_20d_start": "2026-11-12",
-      "window_20d_end": "2026-12-10",
+      "window_20d_start": "2026-11-13",
+      "window_20d_end": "2026-12-11",
       "trading_days_20d": 20,
       "excludes": [
         "MSBT"
       ],
-      "as_of_ts": 1796860800
+      "as_of_ts": 1796947200
     }
   },
   "verdict": "WAIT",
@@ -155,5 +155,5 @@
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 17
+  "report_number": 18
 }
