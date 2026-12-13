@@ -2,40 +2,40 @@
   "schema_version": "1.0",
   "source": "BTC-GATE-Protocol",
   "protocol_version": "1.2",
-  "pack_no": 18,
-  "built": "2026-12-12 14:47:19 UTC / 2026-12-12 22:47:19 SGT",
-  "built_ts": 1797086839,
-  "evaluated_utc": "2026-12-12T14:47:19Z",
+  "pack_no": 19,
+  "built": "2026-12-13 13:27:54 UTC / 2026-12-13 21:27:54 SGT",
+  "built_ts": 1797168474,
+  "evaluated_utc": "2026-12-13T13:27:54Z",
   "complete": true,
   "gaps": [],
   "market": {
     "instrument": "BTC-USDT SPOT",
     "exchange": "OKX",
-    "live_price": 48095.2,
+    "live_price": 47771.4,
     "last_closed_1d": {
-      "ts_utc": "2026-12-11T00:00:00Z",
-      "date": "2026-12-11",
-      "open_ms": 1796947200000,
+      "ts_utc": "2026-12-12T00:00:00Z",
+      "date": "2026-12-12",
+      "open_ms": 1797033600000,
       "closed": true,
-      "open": 46923.7,
-      "high": 47472.8,
-      "low": 45650.0,
-      "close": 46966.4,
-      "volume": 10477.59521546
+      "open": 46966.4,
+      "high": 48300.0,
+      "low": 46942.5,
+      "close": 47626.1,
+      "volume": 5236.513379
     }
   },
   "structure": {
-    "atr14": 3638.36,
-    "atr_quarter": 909.59,
+    "atr14": 3475.44,
+    "atr_quarter": 868.86,
     "touch_tolerance_pct": 0.5,
-    "ema21": 54054.46,
-    "sma200": 70037.08,
-    "pct_vs_ema21": -13.11,
-    "pct_vs_sma200": -32.94,
+    "ema21": 53470.07,
+    "sma200": 69895.5,
+    "pct_vs_ema21": -10.93,
+    "pct_vs_sma200": -31.86,
     "anchors": {
       "resistance": {
-        "date": "2026-12-01",
-        "price": 61500.0,
+        "date": "2026-12-09",
+        "price": 51100.1,
         "tag": "OBSERVED"
       },
       "support": null,
@@ -45,11 +45,6 @@
         "tag": "OBSERVED"
       },
       "swing_highs": [
-        {
-          "date": "2026-10-21",
-          "price": 84899.6,
-          "tag": "OBSERVED"
-        },
         {
           "date": "2026-10-29",
           "price": 81970.4,
@@ -73,6 +68,11 @@
         {
           "date": "2026-12-01",
           "price": 61500.0,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-12-09",
+          "price": 51100.1,
           "tag": "OBSERVED"
         }
       ],

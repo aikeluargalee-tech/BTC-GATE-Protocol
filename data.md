@@ -1,15 +1,15 @@
-# DATA PACK 18 · built 2026-12-12 14:47:19 UTC / 2026-12-12 22:47:19 SGT · BTC-GATE-Protocol v1.2 · COMPLETE
+# DATA PACK 19 · built 2026-12-13 13:27:54 UTC / 2026-12-13 21:27:54 SGT · BTC-GATE-Protocol v1.2 · COMPLETE
 
 ## 1 MARKET & CLOSED 1D BAR
-- Exchange / Pair: OKX BTC-USDT SPOT · live price: $48,095.2
-- Last closed 1D UTC bar (2026-12-11): O $46,923.7 · H $47,472.8 · L $45,650.0 · C $46,966.4 · Vol 10,477.60 BTC
-- ATR14 (1D): $3,638.36 (0.25x = $909.59) · EMA21: $54,054.46 (-13.11%) · SMA200: $70,037.08 (-32.94%)
+- Exchange / Pair: OKX BTC-USDT SPOT · live price: $47,771.4
+- Last closed 1D UTC bar (2026-12-12): O $46,966.4 · H $48,300.0 · L $46,942.5 · C $47,626.1 · Vol 5,236.51 BTC
+- ATR14 (1D): $3,475.44 (0.25x = $868.86) · EMA21: $53,470.07 (-10.93%) · SMA200: $69,895.50 (-31.86%)
 
 ## 2 OBSERVED 1D SWING ANCHORS
-- Resistance: $61,500.0 (2026-12-01, OBSERVED)
+- Resistance: $51,100.1 (2026-12-09, OBSERVED)
 - Support: BELOW_ALL_OBSERVED_LOWS
 - Invalidation: $40,787.1 (2026-12-05, OBSERVED)
-- Recent 1D swing highs: $81,200.0 (2026-11-04) · $64,600.0 (2026-11-23) · $62,234.3 (2026-11-27) · $61,500.0 (2026-12-01)
+- Recent 1D swing highs: $64,600.0 (2026-11-23) · $62,234.3 (2026-11-27) · $61,500.0 (2026-12-01) · $51,100.1 (2026-12-09)
 - Recent 1D swing lows: $62,000.0 (2026-11-15) · $55,134.0 (2026-11-21) · $57,300.0 (2026-11-25) · $40,787.1 (2026-12-05)
 
 ## 3 MACRO INPUTS
