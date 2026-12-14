@@ -1,4 +1,5 @@
 date_utc,closed_1d_date,closed_1d_close,live_price,res_anchor,sup_anchor,inv_anchor,band_status,layer_g,layer_t,layer_e,verdict,reason,plan_summary,outcome_2w
+2026-12-14,2026-12-13,47599.7,46849.4,51100.1,,40787.1,MID_RANGE,CLEAR,BEAR,MIXED,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $51,100.1/$40,787.1",TBD (review 2026-12-28)
 2026-12-13,2026-12-12,47626.1,47771.4,51100.1,,40787.1,MID_RANGE,CLEAR,BEAR,MIXED,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $51,100.1/$40,787.1",TBD (review 2026-12-27)
 2026-12-12,2026-12-11,46966.4,48095.2,61500.0,,40787.1,MID_RANGE,CLEAR,BEAR,MIXED,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $61,500.0/$40,787.1",TBD (review 2026-12-26)
 2026-12-11,2026-12-10,46920.3,45847.3,61500.0,,40787.1,MID_RANGE,CLEAR,BEAR,MIXED,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $61,500.0/$40,787.1",TBD (review 2026-12-25)
