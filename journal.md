@@ -6,6 +6,7 @@
 
 | Date (UTC) | Closed 1D | Live | Anchors (Res / Sup / Inv) | Band | G / T / E | Verdict | Plan / Alerts | 2-Week Outcome |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-19 | `2026-12-18` `$45,740.8` | `$46,907.7` | N/A | MID_RANGE | `CLEAR/BEAR/ALL_HOSTILE` | **WAIT** | Alerts: $51,100.1/$40,787.1 | TBD (review 2027-01-02) |
 | 2026-12-18 | `2026-12-17` `$44,844.4` | `$44,579.8` | N/A | MID_RANGE | `CLEAR/BEAR/HOSTILE_PARTIAL` | **WAIT** | Alerts: $51,100.1/$40,787.1 | TBD (review 2027-01-01) |
 | 2026-12-17 | `2026-12-16` `$44,040.3` | `$44,973.5` | N/A | MID_RANGE | `CLEAR/BEAR/MIXED` | **WAIT** | Alerts: $51,100.1/$40,787.1 | TBD (review 2026-12-31) |
 | 2026-12-16 | `2026-12-15` `$44,304.0` | `$43,927.2` | N/A | MID_RANGE | `CLEAR/BEAR/MIXED` | **WAIT** | Alerts: $51,100.1/$40,787.1 | TBD (review 2026-12-30) |
