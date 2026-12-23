@@ -1,9 +1,9 @@
-# DATA PACK 28 · built 2026-12-22 06:43:30 UTC / 2026-12-22 14:43:30 SGT · BTC-GATE-Protocol v1.2 · COMPLETE
+# DATA PACK 29 · built 2026-12-23 05:59:22 UTC / 2026-12-23 13:59:22 SGT · BTC-GATE-Protocol v1.2 · COMPLETE
 
 ## 1 MARKET & CLOSED 1D BAR
-- Exchange / Pair: OKX BTC-USDT SPOT · live price: $44,742.7
-- Last closed 1D UTC bar (2026-12-21): O $46,444.8 · H $46,474.6 · L $44,464.2 · C $45,047.6 · Vol 7,732.35 BTC
-- ATR14 (1D): $2,856.02 (0.25x = $714.01) · EMA21: $48,967.92 (-8.01%) · SMA200: $68,773.14 (-34.50%)
+- Exchange / Pair: OKX BTC-USDT SPOT · live price: $47,121.0
+- Last closed 1D UTC bar (2026-12-22): O $45,047.7 · H $49,599.9 · L $44,636.3 · C $48,034.8 · Vol 12,123.96 BTC
+- ATR14 (1D): $3,006.56 (0.25x = $751.64) · EMA21: $48,883.09 (-1.74%) · SMA200: $68,708.04 (-30.09%)
 
 ## 2 OBSERVED 1D SWING ANCHORS
 - Resistance: $51,100.1 (2026-12-09, OBSERVED)
@@ -13,9 +13,9 @@
 - Recent 1D swing lows: $55,134.0 (2026-11-21) · $57,300.0 (2026-11-25) · $40,787.1 (2026-12-05) · $42,511.6 (2026-12-16)
 
 ## 3 MACRO INPUTS
-- DXY: 106.284 (+0.53% 5d, +1.88% 20d · Yahoo Finance (DX-Y.NYB) · as of 2026-12-22)
-- US 10Y Real Yield (DFII10): 2.84% (+0.05pp 5d, -0.04pp 20d · FRED API (DFII10) · as of 2026-12-18)
-- US Spot BTC ETF 20D Netflow: -3,857.3M USD (20 trading days: 2026-11-20 to 2026-12-18 · BTC-AI-Navigator metrics.json (cmc) · excludes MSBT)
+- DXY: 106.317 (+0.56% 5d, +1.91% 20d · Yahoo Finance (DX-Y.NYB) · as of 2026-12-23)
+- US 10Y Real Yield (DFII10): 2.87% (+0.09pp 5d, +0.10pp 20d · FRED API (DFII10) · as of 2026-12-21)
+- US Spot BTC ETF 20D Netflow: -3,412.2M USD (20 trading days: 2026-11-24 to 2026-12-22 · BTC-AI-Navigator metrics.json (cmc) · excludes MSBT)
 
 ## 4 UPCOMING CALENDAR EVENTS
 - None in active window
