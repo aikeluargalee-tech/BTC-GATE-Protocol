@@ -2,36 +2,36 @@
   "schema_version": "1.0",
   "source": "BTC-GATE-Protocol",
   "protocol_version": "1.2",
-  "pack_no": 30,
-  "built": "2026-12-24 06:02:23 UTC / 2026-12-24 14:02:23 SGT",
-  "built_ts": 1798092143,
-  "evaluated_utc": "2026-12-24T06:02:23Z",
+  "pack_no": 31,
+  "built": "2026-12-25 05:58:32 UTC / 2026-12-25 13:58:32 SGT",
+  "built_ts": 1798178312,
+  "evaluated_utc": "2026-12-25T05:58:32Z",
   "complete": true,
   "gaps": [],
   "market": {
     "instrument": "BTC-USDT SPOT",
     "exchange": "OKX",
-    "live_price": 47639.5,
+    "live_price": 49627.9,
     "last_closed_1d": {
-      "ts_utc": "2026-12-23T00:00:00Z",
-      "date": "2026-12-23",
-      "open_ms": 1797984000000,
+      "ts_utc": "2026-12-24T00:00:00Z",
+      "date": "2026-12-24",
+      "open_ms": 1798070400000,
       "closed": true,
-      "open": 48034.8,
-      "high": 48145.7,
-      "low": 46124.2,
-      "close": 47060.7,
-      "volume": 8208.31539482
+      "open": 47063.8,
+      "high": 49974.9,
+      "low": 46906.1,
+      "close": 49208.8,
+      "volume": 12671.80405439
     }
   },
   "structure": {
-    "atr14": 2936.2,
-    "atr_quarter": 734.05,
+    "atr14": 2945.67,
+    "atr_quarter": 736.42,
     "touch_tolerance_pct": 0.5,
-    "ema21": 48717.42,
-    "sma200": 68638.91,
-    "pct_vs_ema21": -3.4,
-    "pct_vs_sma200": -31.44,
+    "ema21": 48762.09,
+    "sma200": 68568.3,
+    "pct_vs_ema21": 0.92,
+    "pct_vs_sma200": -28.23,
     "anchors": {
       "resistance": {
         "date": "2026-12-09",
@@ -119,9 +119,9 @@
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
       "date": "2026-12-24",
-      "value": 106.237,
-      "chg_5d_pct": 0.18,
-      "chg_20d_pct": 2.48,
+      "value": 106.06,
+      "chg_5d_pct": 0.01,
+      "chg_20d_pct": 2.31,
       "error": null
     },
     "dfii10": {
@@ -136,14 +136,14 @@
     "etf_flows": {
       "status": "OK",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
-      "netflow_20d_usd_m": -3203.71,
-      "window_20d_start": "2026-11-25",
-      "window_20d_end": "2026-12-23",
+      "netflow_20d_usd_m": -2547.37,
+      "window_20d_start": "2026-11-27",
+      "window_20d_end": "2026-12-24",
       "trading_days_20d": 20,
       "excludes": [
         "MSBT"
       ],
-      "as_of_ts": 1797984000,
+      "as_of_ts": 1798070400,
       "error": null
     }
   },
@@ -153,7 +153,7 @@
         "name": "Deribit Q4 Quarterly Options Expiry",
         "tier": 1,
         "timestamp_utc": "2026-12-25T08:00:00Z",
-        "hours_to_event": 26.0
+        "hours_to_event": 2.0
       }
     ]
   },
