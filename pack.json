@@ -1,20 +1,20 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-25T05:58:32Z",
+  "evaluated_utc": "2026-12-26T05:51:57Z",
   "source": "OKX",
-  "live_price": 49627.9,
+  "live_price": 49006.9,
   "last_closed_1d": {
-    "ts_utc": "2026-12-24T00:00:00Z",
-    "date": "2026-12-24",
-    "open_ms": 1798070400000,
+    "ts_utc": "2026-12-25T00:00:00Z",
+    "date": "2026-12-25",
+    "open_ms": 1798156800000,
     "closed": true,
-    "open": 47063.8,
-    "high": 49974.9,
-    "low": 46906.1,
-    "close": 49208.8,
-    "volume": 12671.80405439
+    "open": 49208.9,
+    "high": 50710.4,
+    "low": 49080.4,
+    "close": 49907.4,
+    "volume": 12042.69834546
   },
-  "atr14": 2945.67,
+  "atr14": 2851.7,
   "anchors": {
     "resistance": {
       "date": "2026-12-09",
@@ -97,32 +97,25 @@
     ]
   },
   "layer_g": {
-    "status": "EVENT_WINDOW",
-    "tier": "TIER_1",
-    "reason": "Deribit Q4 Quarterly Options Expiry (Tier 1, +2.0h) \u2014 stand down until post-event 1D UTC close",
-    "active_events": [
-      {
-        "name": "Deribit Q4 Quarterly Options Expiry",
-        "tier": 1,
-        "timestamp_utc": "2026-12-25T08:00:00Z",
-        "hours_to_event": 2.0
-      }
-    ],
-    "size_multiplier": 0.0
+    "status": "CLEAR",
+    "tier": "NONE",
+    "reason": "No qualifying Tier-1/Tier-2 event in window",
+    "active_events": [],
+    "size_multiplier": 1.0
   },
   "layer_a": {
     "band_status": "MID_RANGE",
     "protective_trim_triggered": false,
     "touch_tolerance_pct": 0.5,
-    "atr_quarter": 736.42
+    "atr_quarter": 712.92
   },
   "layer_t": {
     "state": "RANGE",
     "note": "Mixed EMA21/SMA200 alignment (fade edges only, reduced size)",
-    "ema21": 48762.09,
-    "sma200": 68568.3,
-    "pct_vs_ema21": 0.92,
-    "pct_vs_sma200": -28.23
+    "ema21": 48866.21,
+    "sma200": 68502.37,
+    "pct_vs_ema21": 2.13,
+    "pct_vs_sma200": -27.15
   },
   "layer_e": {
     "state": "HOSTILE_PARTIAL",
@@ -147,7 +140,7 @@
     },
     "etf_flows": {
       "status": "OK",
-      "netflow_20d_usd_m": -2547.37,
+      "netflow_20d_usd_m": -2411.67,
       "direction": "OUTFLOWS",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
       "window_20d_start": "2026-11-27",
@@ -160,11 +153,11 @@
     }
   },
   "verdict": "WAIT",
-  "reason": "Gatekeeper (TIER_1): Deribit Q4 Quarterly Options Expiry (Tier 1, +2.0h) \u2014 stand down until post-event 1D UTC close",
+  "reason": "Mid-range between OBSERVED Anchors; alerts set",
   "plan": null,
   "economics": {
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 31
+  "report_number": 32
 }

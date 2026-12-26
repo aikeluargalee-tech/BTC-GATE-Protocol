@@ -1,4 +1,5 @@
 date_utc,closed_1d_date,closed_1d_close,live_price,res_anchor,sup_anchor,inv_anchor,band_status,layer_g,layer_t,layer_e,verdict,reason,plan_summary,outcome_2w
+2026-12-26,2026-12-25,49907.4,49006.9,51100.1,42511.6,40787.1,MID_RANGE,CLEAR,RANGE,HOSTILE_PARTIAL,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $51,100.1/$42,511.6/$40,787.1",TBD (review 2027-01-09)
 2026-12-25,2026-12-24,49208.8,49627.9,51100.1,42511.6,40787.1,MID_RANGE,EVENT_WINDOW,RANGE,HOSTILE_PARTIAL,WAIT,"Gatekeeper (TIER_1): Deribit Q4 Quarterly Options Expiry (Tier 1, +2.0h) — stand down until post-event 1D UTC close","Alerts: $51,100.1/$42,511.6/$40,787.1",TBD (review 2027-01-08)
 2026-12-24,2026-12-23,47060.7,47639.5,51100.1,42511.6,40787.1,MID_RANGE,EVENT_WINDOW,BEAR,ALL_HOSTILE,WAIT,"Gatekeeper (TIER_1): Deribit Q4 Quarterly Options Expiry (Tier 1, +26.0h) — stand down until post-event 1D UTC close","Alerts: $51,100.1/$42,511.6/$40,787.1",TBD (review 2027-01-07)
 2026-12-23,2026-12-22,48034.8,47121.0,51100.1,42511.6,40787.1,MID_RANGE,CLEAR,BEAR,ALL_HOSTILE,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $51,100.1/$42,511.6/$40,787.1",TBD (review 2027-01-06)
