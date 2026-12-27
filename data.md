@@ -1,9 +1,9 @@
-# DATA PACK 32 · built 2026-12-26 05:51:57 UTC / 2026-12-26 13:51:57 SGT · BTC-GATE-Protocol v1.2 · COMPLETE
+# DATA PACK 33 · built 2026-12-27 05:43:57 UTC / 2026-12-27 13:43:57 SGT · BTC-GATE-Protocol v1.2 · COMPLETE
 
 ## 1 MARKET & CLOSED 1D BAR
-- Exchange / Pair: OKX BTC-USDT SPOT · live price: $49,006.9
-- Last closed 1D UTC bar (2026-12-25): O $49,208.9 · H $50,710.4 · L $49,080.4 · C $49,907.4 · Vol 12,042.70 BTC
-- ATR14 (1D): $2,851.70 (0.25x = $712.92) · EMA21: $48,866.21 (+2.13%) · SMA200: $68,502.37 (-27.15%)
+- Exchange / Pair: OKX BTC-USDT SPOT · live price: $49,275.1
+- Last closed 1D UTC bar (2026-12-26): O $49,907.4 · H $50,146.9 · L $48,666.7 · C $49,347.2 · Vol 4,563.82 BTC
+- ATR14 (1D): $2,753.73 (0.25x = $688.43) · EMA21: $48,909.94 (+0.89%) · SMA200: $68,440.46 (-27.90%)
 
 ## 2 OBSERVED 1D SWING ANCHORS
 - Resistance: $51,100.1 (2026-12-09, OBSERVED)
