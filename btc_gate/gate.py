@@ -75,6 +75,16 @@ def evaluate_gatekeeper(
             "size_multiplier": 0.5 if top["tier"] == 2 else 0.0,
         }
 
+    events = calendar.get("events", [])
+    if not events or all(_parse_utc(ev["timestamp_utc"]) < now_utc for ev in events):
+        return {
+            "status": "EVENT_COVERAGE_INCOMPLETE",
+            "tier": "GAP",
+            "reason": "calendar.json has no upcoming scheduled events; update calendar.json before trading",
+            "active_events": [],
+            "size_multiplier": 0.0,
+        }
+
     return {
         "status": "CLEAR",
         "tier": "NONE",
@@ -107,7 +117,12 @@ def classify_trend(
         note = "Price above 1D EMA21 & SMA200" + (" with rising swings" if rising_highs else "")
     else:
         state = "RANGE"
-        note = "Mixed EMA21/SMA200 alignment (fade edges only, reduced size)"
+        if last_close < sma200_val and descending_highs:
+            note = "Mixed EMA21/SMA200 alignment: bearish macro structure (below SMA200, descending highs) with short-term EMA21 reclaim"
+        elif last_close > sma200_val and rising_highs:
+            note = "Mixed EMA21/SMA200 alignment: bullish macro structure (above SMA200, rising highs) with short-term EMA21 pullback"
+        else:
+            note = "Mixed EMA21/SMA200 alignment (fade edges only, reduced size)"
 
     return {
         "state": state,

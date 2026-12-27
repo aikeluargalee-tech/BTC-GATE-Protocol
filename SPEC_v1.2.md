@@ -53,7 +53,7 @@ From **closed `1D` UTC bars only** (excluding the forming day's candle), using *
 - **FORBIDDEN:** `ESTIMATED` liquidation clusters/heatmaps, single-snapshot order-book walls, or any level from a forming (unclosed) candle.
 
 **Band Interaction & Arming Rules:**
-- **Band-touch tolerance:** within `±0.5%` (or `0.25 × ATR14`) of an Anchor, or wick/close touching the level → `WATCH`. Inside the envelope beyond tolerance → `WAIT`.
+- **Band-touch tolerance:** within `±0.50%` of an Anchor (primary `WATCH` trigger; `0.25 × ATR14` is reported as structural reference and used for invalidation buffers), or wick/close touching the level → `WATCH`. Inside the envelope beyond tolerance → `WAIT`.
 - **Protective Trim (break rule):** If `last_closed_1d.close < invalidation_line` → trigger **`PROTECTIVE_TRIM`** immediately (the one case where acting on a break, not a sweep, is correct).
 - **Sweep-and-reclaim (buys at support):** Price sweeps below the downside Anchor, then a **closed `4H` UTC bar** closes back above the Anchor within `≤ 3` closed `4H` bars (`12h`). (`1H` closed bars may be monitored for early `WATCH`, but `4H` close is canonical.)
 - **Closed-bar rejection (Rotation Sells at resistance):** Price tests/sweeps the upside Anchor and prints closed-bar rejection (e.g., upper-wick rejection or failed reclaim closing back below the Anchor on closed `4H`/`1D` bars).

@@ -66,7 +66,10 @@ def _make_closed_4h(n: int = 12, close: float = 59500.0) -> list[dict]:
 class GateInvariantTests(unittest.TestCase):
     def setUp(self) -> None:
         self.cfg = DEFAULT_CONFIG
-        self.cal_clear = {"manual_shock": {"active": False}, "events": []}
+        self.cal_clear = {
+            "manual_shock": {"active": False},
+            "events": [{"name": "Future FOMC", "tier": 1, "timestamp_utc": "2027-01-27T19:00:00Z"}],
+        }
 
     def test_mid_range_defaults_to_wait(self) -> None:
         bars_1d = _make_closed_1d()
@@ -157,6 +160,19 @@ class GateInvariantTests(unittest.TestCase):
         res = evaluate_gate(snap, self.cal_clear, self.cfg)
         self.assertEqual(res["verdict"], "WATCH")
         self.assertTrue(res["layer_a"]["band_status"].startswith("ABOVE_RESISTANCE_LIVE"))
+
+    def test_empty_calendar_reports_event_coverage_incomplete(self) -> None:
+        bars_1d = _make_closed_1d()
+        snap = {
+            "btc_1d": {"source": "TEST", "fetched_utc": "2026-11-07T01:00:00Z", "live_price": 57500.0, "closed_bars": bars_1d},
+            "btc_4h": {"closed_bars": _make_closed_4h()},
+            "dxy": {"status": "DATA_GAP"},
+            "dfii10": {"status": "DATA_GAP"},
+            "etf_flows": {"status": "DATA_GAP"},
+        }
+        res = evaluate_gate(snap, {"manual_shock": {"active": False}, "events": []}, self.cfg)
+        self.assertEqual(res["verdict"], "WAIT")
+        self.assertEqual(res["layer_g"]["status"], "EVENT_COVERAGE_INCOMPLETE")
 
     def test_pure_data_feed_exports(self) -> None:
         bars_1d = _make_closed_1d()
