@@ -1,20 +1,20 @@
 {
   "protocol_version": "1.2",
-  "evaluated_utc": "2026-12-27T05:43:57Z",
+  "evaluated_utc": "2026-12-28T06:29:30Z",
   "source": "OKX",
-  "live_price": 49275.1,
+  "live_price": 48420.1,
   "last_closed_1d": {
-    "ts_utc": "2026-12-26T00:00:00Z",
-    "date": "2026-12-26",
-    "open_ms": 1798243200000,
+    "ts_utc": "2026-12-27T00:00:00Z",
+    "date": "2026-12-27",
+    "open_ms": 1798329600000,
     "closed": true,
-    "open": 49907.4,
-    "high": 50146.9,
-    "low": 48666.7,
-    "close": 49347.2,
-    "volume": 4563.82359368
+    "open": 49350.0,
+    "high": 50436.0,
+    "low": 48919.8,
+    "close": 49282.7,
+    "volume": 4585.56235588
   },
-  "atr14": 2753.73,
+  "atr14": 2665.34,
   "anchors": {
     "resistance": {
       "date": "2026-12-09",
@@ -107,15 +107,15 @@
     "band_status": "MID_RANGE",
     "protective_trim_triggered": false,
     "touch_tolerance_pct": 0.5,
-    "atr_quarter": 688.43
+    "atr_quarter": 666.33
   },
   "layer_t": {
     "state": "RANGE",
-    "note": "Mixed EMA21/SMA200 alignment (fade edges only, reduced size)",
-    "ema21": 48909.94,
-    "sma200": 68440.46,
-    "pct_vs_ema21": 0.89,
-    "pct_vs_sma200": -27.9
+    "note": "Mixed EMA21/SMA200 alignment: bearish macro structure (below SMA200, descending highs) with short-term EMA21 reclaim",
+    "ema21": 48943.82,
+    "sma200": 68379.34,
+    "pct_vs_ema21": 0.69,
+    "pct_vs_sma200": -27.93
   },
   "layer_e": {
     "state": "HOSTILE_PARTIAL",
@@ -123,10 +123,10 @@
     "dxy": {
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
-      "date": "2026-12-24",
-      "value": 106.06,
-      "chg_5d_pct": 0.01,
-      "chg_20d_pct": 2.31,
+      "date": "2026-12-28",
+      "value": 106.329,
+      "chg_5d_pct": 0.04,
+      "chg_20d_pct": 2.23,
       "direction": "FLAT"
     },
     "dfii10": {
@@ -159,5 +159,5 @@
     "round_trip_cost_pct": 0.3,
     "min_target_pct": 0.45
   },
-  "report_number": 33
+  "report_number": 34
 }
