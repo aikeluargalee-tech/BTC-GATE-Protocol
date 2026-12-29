@@ -2,40 +2,40 @@
   "schema_version": "1.0",
   "source": "BTC-GATE-Protocol",
   "protocol_version": "1.2",
-  "pack_no": 34,
-  "built": "2026-12-28 06:29:30 UTC / 2026-12-28 14:29:30 SGT",
-  "built_ts": 1798439370,
-  "evaluated_utc": "2026-12-28T06:29:30Z",
+  "pack_no": 35,
+  "built": "2026-12-29 07:05:12 UTC / 2026-12-29 15:05:12 SGT",
+  "built_ts": 1798527912,
+  "evaluated_utc": "2026-12-29T07:05:12Z",
   "complete": true,
   "gaps": [],
   "market": {
     "instrument": "BTC-USDT SPOT",
     "exchange": "OKX",
-    "live_price": 48420.1,
+    "live_price": 48922.3,
     "last_closed_1d": {
-      "ts_utc": "2026-12-27T00:00:00Z",
-      "date": "2026-12-27",
-      "open_ms": 1798329600000,
+      "ts_utc": "2026-12-28T00:00:00Z",
+      "date": "2026-12-28",
+      "open_ms": 1798416000000,
       "closed": true,
-      "open": 49350.0,
-      "high": 50436.0,
-      "low": 48919.8,
-      "close": 49282.7,
-      "volume": 4585.56235588
+      "open": 49282.5,
+      "high": 49442.3,
+      "low": 47680.0,
+      "close": 49017.7,
+      "volume": 6718.77325153
     }
   },
   "structure": {
-    "atr14": 2665.34,
-    "atr_quarter": 666.33,
+    "atr14": 2600.83,
+    "atr_quarter": 650.21,
     "touch_tolerance_pct": 0.5,
-    "ema21": 48943.82,
-    "sma200": 68379.34,
-    "pct_vs_ema21": 0.69,
-    "pct_vs_sma200": -27.93,
+    "ema21": 48950.54,
+    "sma200": 68306.29,
+    "pct_vs_ema21": 0.14,
+    "pct_vs_sma200": -28.24,
     "anchors": {
       "resistance": {
-        "date": "2026-12-09",
-        "price": 51100.1,
+        "date": "2026-12-25",
+        "price": 50710.4,
         "tag": "OBSERVED"
       },
       "support": {
@@ -49,11 +49,6 @@
         "tag": "OBSERVED"
       },
       "swing_highs": [
-        {
-          "date": "2026-10-29",
-          "price": 81970.4,
-          "tag": "OBSERVED"
-        },
         {
           "date": "2026-11-04",
           "price": 81200.0,
@@ -77,6 +72,11 @@
         {
           "date": "2026-12-09",
           "price": 51100.1,
+          "tag": "OBSERVED"
+        },
+        {
+          "date": "2026-12-25",
+          "price": 50710.4,
           "tag": "OBSERVED"
         }
       ],
@@ -118,32 +118,32 @@
     "dxy": {
       "status": "OK",
       "source": "Yahoo Finance (DX-Y.NYB)",
-      "date": "2026-12-28",
-      "value": 106.329,
-      "chg_5d_pct": 0.04,
-      "chg_20d_pct": 2.23,
+      "date": "2026-12-29",
+      "value": 106.463,
+      "chg_5d_pct": 0.29,
+      "chg_20d_pct": 1.99,
       "error": null
     },
     "dfii10": {
       "status": "OK",
       "source": "FRED API (DFII10)",
-      "date": "2026-12-22",
-      "value": 2.86,
-      "chg_5d_pp": 0.09,
-      "chg_20d_pp": 0.07,
+      "date": "2026-12-24",
+      "value": 2.87,
+      "chg_5d_pp": 0.01,
+      "chg_20d_pp": 0.14,
       "error": null
     },
     "etf_flows": {
       "status": "OK",
       "source": "BTC-AI-Navigator metrics.json (cmc)",
-      "netflow_20d_usd_m": -2411.67,
-      "window_20d_start": "2026-11-27",
-      "window_20d_end": "2026-12-24",
+      "netflow_20d_usd_m": -2020.57,
+      "window_20d_start": "2026-11-30",
+      "window_20d_end": "2026-12-28",
       "trading_days_20d": 20,
       "excludes": [
         "MSBT"
       ],
-      "as_of_ts": 1798070400,
+      "as_of_ts": 1798416000,
       "error": null
     }
   },
