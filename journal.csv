@@ -1,4 +1,5 @@
 date_utc,closed_1d_date,closed_1d_close,live_price,res_anchor,sup_anchor,inv_anchor,band_status,layer_g,layer_t,layer_e,verdict,reason,plan_summary,outcome_2w
+2027-01-02,2027-01-01,47377.0,46912.1,50710.4,42511.6,40787.1,MID_RANGE,CLEAR,BEAR,ALL_HOSTILE,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $50,710.4/$42,511.6/$40,787.1",TBD (review 2027-01-16)
 2027-01-01,2026-12-31,49387.8,49400.0,50710.4,47680.0,40787.1,MID_RANGE,CLEAR,RANGE,ALL_HOSTILE,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $50,710.4/$47,680.0/$40,787.1",TBD (review 2027-01-15)
 2026-12-31,2026-12-30,49997.9,51180.0,50710.4,42511.6,40787.1,"ABOVE_RESISTANCE_LIVE ($50,710.4)",CLEAR,RANGE,HOSTILE_PARTIAL,WATCH,"Live price $51,180.0 above resistance $50,710.4; awaiting closed-bar confirmation","Alerts: $50,710.4/$42,511.6/$40,787.1",TBD (review 2027-01-14)
 2026-12-30,2026-12-29,48076.1,48767.8,50710.4,42511.6,40787.1,MID_RANGE,CLEAR,BEAR,ALL_HOSTILE,WAIT,Mid-range between OBSERVED Anchors; alerts set,"Alerts: $50,710.4/$42,511.6/$40,787.1",TBD (review 2027-01-13)

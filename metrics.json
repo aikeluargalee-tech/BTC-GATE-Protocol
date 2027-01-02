@@ -2,36 +2,36 @@
   "schema_version": "1.0",
   "source": "BTC-GATE-Protocol",
   "protocol_version": "1.2",
-  "pack_no": 38,
-  "built": "2027-01-01 06:53:02 UTC / 2027-01-01 14:53:02 SGT",
-  "built_ts": 1798786382,
-  "evaluated_utc": "2027-01-01T06:53:02Z",
+  "pack_no": 39,
+  "built": "2027-01-02 06:10:45 UTC / 2027-01-02 14:10:45 SGT",
+  "built_ts": 1798870245,
+  "evaluated_utc": "2027-01-02T06:10:45Z",
   "complete": true,
   "gaps": [],
   "market": {
     "instrument": "BTC-USDT SPOT",
     "exchange": "OKX",
-    "live_price": 49400.0,
+    "live_price": 46912.1,
     "last_closed_1d": {
-      "ts_utc": "2026-12-31T00:00:00Z",
-      "date": "2026-12-31",
-      "open_ms": 1798675200000,
+      "ts_utc": "2027-01-01T00:00:00Z",
+      "date": "2027-01-01",
+      "open_ms": 1798761600000,
       "closed": true,
-      "open": 49996.7,
-      "high": 51725.6,
-      "low": 48867.5,
-      "close": 49387.8,
-      "volume": 10329.92572814
+      "open": 49380.1,
+      "high": 49657.1,
+      "low": 47010.0,
+      "close": 47377.0,
+      "volume": 5484.27431577
     }
   },
   "structure": {
-    "atr14": 2547.95,
-    "atr_quarter": 636.99,
+    "atr14": 2555.04,
+    "atr_quarter": 638.76,
     "touch_tolerance_pct": 0.5,
-    "ema21": 49011.15,
-    "sma200": 68074.71,
-    "pct_vs_ema21": 0.77,
-    "pct_vs_sma200": -27.45,
+    "ema21": 48862.59,
+    "sma200": 67979.98,
+    "pct_vs_ema21": -3.04,
+    "pct_vs_sma200": -30.31,
     "anchors": {
       "resistance": {
         "date": "2026-12-25",
@@ -39,8 +39,8 @@
         "tag": "OBSERVED"
       },
       "support": {
-        "date": "2026-12-28",
-        "price": 47680.0,
+        "date": "2026-12-16",
+        "price": 42511.6,
         "tag": "OBSERVED"
       },
       "invalidation": {
